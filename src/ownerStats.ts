@@ -1,7 +1,7 @@
 import { ICONS } from './icons';
 
 export const OWNER_STATS_KEY = 'dr-owner-stats';
-const OWNER_STATS_CACHE_KEY = 'dr-opgv-dl-cache';
+const OWNER_STATS_CACHE_KEY = 'dr-opgv-dl-cache-v2';
 const CACHE_TTL_MS = 60_000;
 const RELEASES_API_URL = 'https://api.github.com/repos/darkrabbitkr-oss/onepiece/releases?per_page=30';
 
@@ -21,10 +21,8 @@ export interface OwnerReleaseStats {
 export interface OwnerDownloadStats {
   total: number;
   byPlatform: {
-    winSetup: number;
-    winPortable: number;
     macDmg: number;
-    androidApk: number;
+    winZip: number;
     other: number;
   };
   releases: OwnerReleaseStats[];
@@ -41,10 +39,8 @@ function escapeHtml(raw: string): string {
 
 function classifyAssetLabel(name: string): string {
   const lower = name.toLowerCase();
-  if (lower.endsWith('.zip')) return 'Windows x64 ZIP';
-  if (lower.includes('-portable-') && lower.endsWith('.exe')) return 'Win 포터블';
   if (lower.endsWith('.dmg')) return 'macOS DMG';
-  if (lower.endsWith('.apk')) return 'Android APK';
+  if (lower.endsWith('.zip') || lower.endsWith('.exe')) return 'Windows x64 ZIP';
   return name;
 }
 
@@ -115,10 +111,8 @@ export async function fetchReleaseDownloadStats(force = false): Promise<OwnerDow
   }>;
 
   const byPlatform = {
-    winSetup: 0,
-    winPortable: 0,
     macDmg: 0,
-    androidApk: 0,
+    winZip: 0,
     other: 0,
   };
   let total = 0;
@@ -133,14 +127,10 @@ export async function fetchReleaseDownloadStats(force = false): Promise<OwnerDow
       relTotal += count;
       total += count;
       const lower = name.toLowerCase();
-      if (lower.includes('-setup-') && lower.endsWith('.exe')) {
-        byPlatform.winSetup += count;
-      } else if (lower.includes('-portable-') && lower.endsWith('.exe')) {
-        byPlatform.winPortable += count;
-      } else if (lower.endsWith('.dmg')) {
+      if (lower.endsWith('.dmg')) {
         byPlatform.macDmg += count;
-      } else if (lower.endsWith('.apk')) {
-        byPlatform.androidApk += count;
+      } else if (lower.endsWith('.zip') || lower.endsWith('.exe')) {
+        byPlatform.winZip += count;
       } else {
         byPlatform.other += count;
       }
@@ -235,21 +225,18 @@ export async function renderOwnerStatsPanel(
           <strong class="owner-kpi-val tabular">${stats.total.toLocaleString('ko-KR')}회</strong>
         </div>
         <div class="owner-kpi-cell">
-          <span class="spec-label">Win 설치형</span>
-          <strong class="owner-kpi-val tabular">${stats.byPlatform.winSetup.toLocaleString('ko-KR')}</strong>
-        </div>
-        <div class="owner-kpi-cell">
-          <span class="spec-label">Win 포터블</span>
-          <strong class="owner-kpi-val tabular">${stats.byPlatform.winPortable.toLocaleString('ko-KR')}</strong>
-        </div>
-        <div class="owner-kpi-cell">
           <span class="spec-label">macOS DMG</span>
           <strong class="owner-kpi-val tabular">${stats.byPlatform.macDmg.toLocaleString('ko-KR')}</strong>
         </div>
         <div class="owner-kpi-cell">
-          <span class="spec-label">Android APK</span>
-          <strong class="owner-kpi-val tabular">${stats.byPlatform.androidApk.toLocaleString('ko-KR')}</strong>
+          <span class="spec-label">Windows x64 ZIP</span>
+          <strong class="owner-kpi-val tabular">${stats.byPlatform.winZip.toLocaleString('ko-KR')}</strong>
         </div>
+        ${
+          stats.byPlatform.other > 0
+            ? `<div class="owner-kpi-cell"><span class="spec-label">기타</span><strong class="owner-kpi-val tabular">${stats.byPlatform.other.toLocaleString('ko-KR')}</strong></div>`
+            : ''
+        }
       </div>
 
       <div class="owner-release-breakdown">
