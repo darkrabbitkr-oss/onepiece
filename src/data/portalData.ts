@@ -1,0 +1,268 @@
+export interface PortalVideo {
+  id: string;
+  title: string;
+  subtitle: string;
+  duration: string;
+  aspect: '16/9' | '9/16';
+  tag: string;
+  localSrc: string;
+  youtubeId?: string;
+  poster: string;
+  publishedAt: string;
+}
+
+export interface PortalActionLink {
+  label: string;
+  href: string;
+  downloadFilename?: string;
+  external?: boolean;
+}
+
+export interface PortalEdition {
+  id: string;
+  platformKey: 'windows' | 'macos';
+  platformLabel: string;
+  badge: string;
+  title: string;
+  version: string;
+  sizeText: string;
+  summary: string;
+  image: string;
+  actionLabel: string;
+  actionHref: string;
+  downloadFilename?: string;
+  secondaryAction?: PortalActionLink;
+  external: boolean;
+  requirement: string;
+}
+
+export interface PortalPreviewShot {
+  id: string;
+  title: string;
+  caption: string;
+  image: string;
+}
+
+export interface PortalReleaseDownload {
+  label: string;
+  href: string;
+  filename: string;
+  primary?: boolean;
+}
+
+export interface PortalRelease {
+  version: string;
+  date: string;
+  isLatest: boolean;
+  platform: string;
+  sizeText: string;
+  downloads: PortalReleaseDownload[];
+  highlights: string[];
+}
+
+export interface PortalFaq {
+  question: string;
+  answer: string;
+}
+
+export const PORTAL_META = {
+  gameTitle: 'ONE PIECE : GRAND VOYAGE',
+  shortTitle: 'GRAND VOYAGE',
+  heroHeadline: '위대한 항로를 가르는 7카드의 일격.',
+  heroDescription:
+    '대항해시대풍 실시간 95개 항구 항해·교역, 순수 7카드(약·강·특·광역·방어 + 고기·술) 자유 조합 덱 & 캐릭터별 고유 5태그 필살기, 7일 주기 한정 보급·선술집 카드 상점, 진영별 적대 거점 강습, 1~4부 원작 만화책 36아크를 한 편에 담았습니다.',
+  latestVersion: 'v1.3.0',
+  dmgDirectUrl:
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
+  dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
+  winZipUrl:
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
+  winZipFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
+  gatekeeperCmd: 'xattr -cr "/Applications/ONE PIECE GRAND VOYAGE.app"',
+  legalNotice:
+    '비영리·비상업 개인 팬메이드 프로젝트 · ONE PIECE © Eiichiro Oda / Shueisha · Toei Animation',
+};
+
+export const PORTAL_VIDEOS: PortalVideo[] = [
+  {
+    id: 'trailer-1080p',
+    title: '공식 개발 트레일러 (16:9 풀HD)',
+    subtitle:
+      '순수 7카드 5태그 필살기 배틀 · 7일 주기 상점 & 거점 강습 · 알라바스타 컷인 · 샤본디 천룡인 펀치',
+    duration: '00:33',
+    aspect: '16/9',
+    tag: '대표 트레일러',
+    localSrc: '',
+    youtubeId: 'mYITlp4nokw',
+    poster: './media/poster_opening.jpg',
+    publishedAt: '2026. 11. 26.',
+  },
+  {
+    id: 'trailer-shorts',
+    title: '유튜브 쇼츠 세로 프리뷰 (9:16)',
+    subtitle:
+      '모바일 세로 화면에 맞춘 순수 7카드 덱 콤보 & 원작 필살기 한글 컷인 하이라이트 #Shorts',
+    duration: '00:33',
+    aspect: '9/16',
+    tag: '쇼츠 버전',
+    localSrc: '',
+    youtubeId: 'sER3UK6aeAQ',
+    poster: './media/shot_battle_clash.jpg',
+    publishedAt: '2026. 11. 26.',
+  },
+];
+
+export const PORTAL_EDITIONS: PortalEdition[] = [
+  {
+    id: 'macos-dmg',
+    platformKey: 'macos',
+    platformLabel: 'macOS DMG',
+    badge: 'MACOS UNIVERSAL',
+    title: 'macOS 설치용 패키지 (.dmg)',
+    version: 'v1.3.0',
+    sizeText: '325 MB',
+    summary:
+      'Unity 6 기반 단독 실행 앱번들(ONE PIECE GRAND VOYAGE.app)과 응용 프로그램 링크가 담긴 macOS용 디스크 이미지입니다.',
+    image: './media/shot_port_plaza.jpg',
+    actionLabel: 'DMG 받기',
+    actionHref:
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
+    external: false,
+    requirement: 'macOS 12+ (Apple Silicon / Intel)',
+  },
+  {
+    id: 'windows-zip',
+    platformKey: 'windows',
+    platformLabel: 'Windows ZIP',
+    badge: 'WINDOWS 64-BIT',
+    title: 'Windows 포터블 실행 압축 (.zip)',
+    version: 'v1.3.0',
+    sizeText: '303 MB',
+    summary:
+      '압축을 푼 뒤 OnePieceGrandVoyage.exe를 바로 실행할 수 있는 Windows x64 전체 데이터 포함 빌드입니다.',
+    image: './media/shot_battle_clash.jpg',
+    actionLabel: 'Windows ZIP 받기',
+    actionHref:
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
+    external: false,
+    requirement: 'Windows 10 / 11 (x64)',
+  },
+];
+
+export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
+  {
+    id: 'battle-clash',
+    title: '순수 7카드 덱 · 5태그 필살기 1인칭 배틀',
+    caption:
+      '약·강·특·광역·방어 5기본 카드 + 고기·술 서포트 2종으로 20장 덱을 자유롭게 짜고 캐릭터별 고유 커맨드로 필살기·합체 오의를 발동합니다.',
+    image: './media/shot_battle_clash.jpg',
+  },
+  {
+    id: 'deck-builder',
+    title: '단순·직관 순수 7카드 덱 빌더 [D]',
+    caption:
+      '강공격 위주 폭딜 덱부터 약공격 콤보·광역 제압·고기·술 회복형까지 20장 비율을 취향대로 조합해 저장할 수 있습니다.',
+    image: './media/shot_deck_builder.jpg',
+  },
+  {
+    id: 'story-dialogue',
+    title: '1~4부 원작 만화책 36아크 전면 개편',
+    caption:
+      '후샤 마을 → 알라바스타 → 하늘섬·에니에스 로비 → 스릴러 바크·샤본디 제도까지 원작 명대사와 분기 선택지를 수록했습니다.',
+    image: './media/shot_story_dialogue.jpg',
+  },
+  {
+    id: 'port-plaza',
+    title: '항구 광장 & 7개 시설 한눈에 탐색',
+    caption:
+      '시장·보급·선원·조선소·선술집·의뢰·섬 탐색·영구지침을 직관적인 항구 전경 위에서 곧바로 드나듭니다.',
+    image: './media/shot_port_plaza.jpg',
+  },
+  {
+    id: 'port-tavern',
+    title: '선술집 동료 영입 · 고기·술 카드 상점',
+    caption:
+      '동료를 만나거나 7일 주기·항구별 랜덤 한정 재고로 판매되는 「해적의 뼈 붙은 고기」「동료의 술」 카드를 구매해 덱에 편성합니다.',
+    image: './media/shot_port_tavern.jpg',
+  },
+  {
+    id: 'port-supplies',
+    title: '7일 주기 보급 · 전투 휴대품 상점',
+    caption:
+      '식량·물·선원 보급과 함께 7일마다 재입고되는 특제 구급약·화약 폭탄·화염 다이얼·해루석 그물탄을 구비해 출항합니다.',
+    image: './media/shot_port_supplies.jpg',
+  },
+  {
+    id: 'sea-voyage',
+    title: '대항해시대풍 위대한 항로 실시간 항해',
+    caption:
+      '바람과 캄 벨트, 95개 섬의 교역 차익과 진영별 적대 거점(해군 지부 / 사황 해적 요새) 강습을 오가며 세력을 키웁니다.',
+    image: './media/shot_sea_voyage.jpg',
+  },
+  {
+    id: 'challenge-mode',
+    title: '엔드 콘텐츠 · 4대 시련 & 무한 임펠 다운',
+    caption:
+      '버스터 콜 생존전, 무회복 지옥, 랜덤 로그포스, 무한 임펠 다운까지 덱과 캐릭터 육성을 극한으로 시험할 수 있습니다.',
+    image: './media/shot_challenge.jpg',
+  },
+];
+
+export const PORTAL_RELEASES: PortalRelease[] = [
+  {
+    version: 'v1.3.0',
+    date: '2026. 11. 26.',
+    isLatest: true,
+    platform: 'macOS .dmg · Windows x64 .zip',
+    sizeText: 'DMG 325 MB / ZIP 303 MB',
+    downloads: [
+      {
+        label: 'macOS DMG',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
+        primary: true,
+      },
+      {
+        label: 'Windows ZIP',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
+      },
+    ],
+    highlights: [
+      '순수 7카드(약·강·특·광역·방어 + 고기·술) 자유 비율 20장 덱 & 전 캐릭터 고유 5태그 필살기 커맨드 체계 완성',
+      '대항해시대풍 7일 주기 랜덤 한정 상점: 선술집 고기·술 카드(0~3장) 및 보급창 해루석 그물탄 등 항구별 희귀 재고 순환',
+      '진영별 적대 거점 입항 제한 & 요새 강습 시스템: 해적은 해군 지부(쉘즈타운~뉴 마린포드) 강습으로 경험치·현상금(WANTED) 파밍, 해군·헌터는 해적 요새(아론파크~하치노스) 토벌로 명성·해군 전공·승진 획득 (제압 시 7일 주기 개방)',
+      '1~4부(이스트 블루~알라바스타~하늘섬·워터세븐·에니에스 로비~스릴러 바크·샤본디 제도) 전 36개 아크 원작 만화책 고증 교정 및 진행 블로커 전면 해결',
+    ],
+  },
+];
+
+export const PORTAL_FAQS: PortalFaq[] = [
+  {
+    question: 'macOS에서 "손상되었기 때문에 열 수 없습니다" 또는 확인되지 않은 개발자 경고가 뜹니다.',
+    answer:
+      '비상업 개인 팬게임 빌드이므로 Apple 공증(Notarization) 대신 애드혹 서명이 적용되어 있습니다. 응용 프로그램 폴더로 옮긴 뒤 아래 터미널 명령을 한 번 실행해 주세요: <code>xattr -cr "/Applications/ONE PIECE GRAND VOYAGE.app"</code>',
+  },
+  {
+    question: 'Windows에서 SmartScreen("Windows의 PC 보호") 경고가 뜹니다.',
+    answer:
+      '압축을 모두 푼 폴더 안에서 <code>OnePieceGrandVoyage.exe</code>를 실행한 뒤, 창 왼쪽의 <strong>추가 정보</strong> → <strong>실행</strong> 버튼을 누르시면 정상 실행됩니다.',
+  },
+  {
+    question: '덱은 어떻게 짜고, 필살기는 어떻게 발동하나요?',
+    answer:
+      '전투 덱은 오직 7종(약·강·특·광역·방어 + 선술집에서 사 모으는 고기·술)의 비율을 20장 범위 내에서 원하는 대로 조합합니다. 각 캐릭터마다 고유한 5태그 필살기 커맨드(예: 강→강, 약→약→강, 광역→특→강)가 배정되어 있어, 손패의 카드를 커맨드 순서에 맞춰 슬롯에 꽂고 <code>Space</code>로 격돌하면 필살기와 컷인이 발동합니다.',
+  },
+  {
+    question: '해적이나 해군으로 시작하면 적대 항구는 아예 못 들어가나요?',
+    answer:
+      '단순 입항은 거부되지만, 항구 봉쇄 화면에서 <strong>⚔ 요새 강습 개시!</strong>를 선택해 수비 사령관을 격파할 수 있습니다. 해적은 막대한 경험치와 현상금(WANTED)을, 해군·헌터는 명성과 해군 전공·승진 보상을 얻으며, 승리 후 이번 7일 주기 동안 해당 항구 시설을 자유롭게 이용할 수 있습니다.',
+  },
+  {
+    question: '상업적 목적이나 수익 창출이 있는 프로젝트인가요?',
+    answer:
+      '아닙니다. 본 프로젝트는 원피스 원작과 대항해시대풍 전략 시뮬레이션을 좋아하는 개인이 제작한 100% 비영리·비상업 팬메이드 게임입니다.',
+  },
+];
