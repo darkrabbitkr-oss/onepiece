@@ -70,14 +70,14 @@ export const PORTAL_META = {
   shortTitle: 'GRAND VOYAGE',
   heroHeadline: '위대한 항로를 가르는 7카드의 일격.',
   heroDescription:
-    '대항해시대풍 실시간 95개 항구 항해·교역, 순수 7카드(약·강·특·광역·방어 + 고기·술) 자유 조합 덱 & 캐릭터별 고유 5태그 필살기, 7일 주기 한정 보급·선술집 카드 상점, 진영별 적대 거점 강습, 1~4부 원작 만화책 36아크를 한 편에 담았습니다.',
-  latestVersion: 'v1.3.0',
+    '대항해시대풍 실시간 95개 항구 항해·교역, 순수 7카드(약·강·특·광역·방어 + 고기·술) 25장 대칭 정통 덱사(Deck-Out) 배틀 & 첫 패 무료 셔플, 7일 주기 한정 보급·선술집 카드 상점, 진영별 적대 거점 강습, 1~4부 원작 만화책 36아크 및 전 보스·전위 100% 컬러 만화 초상화를 한 편에 담았습니다.',
+  latestVersion: 'v1.3.1',
   dmgDirectUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
-  dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
+  dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
   winZipUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
-  winZipFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
+  winZipFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
   gatekeeperCmd: 'xattr -cr "/Applications/ONE PIECE GRAND VOYAGE.app"',
   legalNotice:
     '비영리·비상업 개인 팬메이드 프로젝트 · ONE PIECE © Eiichiro Oda / Shueisha · Toei Animation',
@@ -119,15 +119,15 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'macOS DMG',
     badge: 'MACOS UNIVERSAL',
     title: 'macOS 설치용 패키지 (.dmg)',
-    version: 'v1.3.0',
-    sizeText: '325 MB',
+    version: 'v1.3.1',
+    sizeText: '327 MB',
     summary:
       'Unity 6 기반 단독 실행 앱번들(ONE PIECE GRAND VOYAGE.app)과 응용 프로그램 링크가 담긴 macOS용 디스크 이미지입니다.',
     image: './media/shot_port_plaza.jpg',
     actionLabel: 'DMG 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
     external: false,
     requirement: 'macOS 12+ (Apple Silicon / Intel)',
   },
@@ -137,15 +137,15 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'Windows ZIP',
     badge: 'WINDOWS 64-BIT',
     title: 'Windows 포터블 실행 압축 (.zip)',
-    version: 'v1.3.0',
-    sizeText: '303 MB',
+    version: 'v1.3.1',
+    sizeText: '305 MB',
     summary:
       '압축을 푼 뒤 OnePieceGrandVoyage.exe를 바로 실행할 수 있는 Windows x64 전체 데이터 포함 빌드입니다.',
     image: './media/shot_battle_clash.jpg',
     actionLabel: 'Windows ZIP 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
     external: false,
     requirement: 'Windows 10 / 11 (x64)',
   },
@@ -154,16 +154,16 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
 export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
   {
     id: 'battle-clash',
-    title: '순수 7카드 덱 · 5태그 필살기 1인칭 배틀',
+    title: '25장 대칭 정통 덱사 · 순수 7카드 1인칭 배틀',
     caption:
-      '약·강·특·광역·방어 5기본 카드 + 고기·술 서포트 2종으로 20장 덱을 자유롭게 짜고 캐릭터별 고유 커맨드로 필살기·합체 오의를 발동합니다.',
+      '약·강·특·광역·방어 5기본 카드 + 고기·술 서포트 2종으로 25장 덱을 짜고, 1턴 무료 첫 패 셔플과 미사용 패 유지·리필로 아군·적군 대칭 덱사 심리전을 펼칩니다.',
     image: './media/shot_battle_clash.jpg',
   },
   {
     id: 'deck-builder',
-    title: '단순·직관 순수 7카드 덱 빌더 [D]',
+    title: '단순·직관 순수 7카드 25장 덱 빌더 [D]',
     caption:
-      '강공격 위주 폭딜 덱부터 약공격 콤보·광역 제압·고기·술 회복형까지 20장 비율을 취향대로 조합해 저장할 수 있습니다.',
+      '강공격 위주 폭딜 덱부터 약공격 콤보·광역 제압·고기·술 회복형까지 25장 비율을 취향대로 조합해 저장할 수 있습니다.',
     image: './media/shot_deck_builder.jpg',
   },
   {
@@ -212,9 +212,35 @@ export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
 
 export const PORTAL_RELEASES: PortalRelease[] = [
   {
+    version: 'v1.3.1',
+    date: '2026. 12. 01.',
+    isLatest: true,
+    platform: 'macOS .dmg · Windows x64 .zip',
+    sizeText: 'DMG 327 MB / ZIP 305 MB',
+    downloads: [
+      {
+        label: 'macOS DMG',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
+        primary: true,
+      },
+      {
+        label: 'Windows ZIP',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
+      },
+    ],
+    highlights: [
+      '25장 대칭 정통 덱사(Deck-Out) 전투 규칙 도입: 아군·적군 모두 25장 덱으로 싸우며 사용한 카드만 폐기, 미사용 패는 유지된 채 보충 · 덱과 손패가 0장이 되면 덱사 승패 판정',
+      '1턴 한정 무료 첫 패 셔플([R], 덱 소모 0장) · 상단 2줄 실시간 내 덱/적 덱 현황 HUD · 잔여 5장 이하 경고 펄스 & 마지막 손패 경고 배너 · 결과 보고서 [덱 소진 승부] 연출 추가',
+      '초반~중반 다수 전위(부관·쫄병) 체력 밸런스 보정으로 25장 전략 템포 최적화 (보스 체력 위압감 유지)',
+      '스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성 (CP9·T본·파시피스타·디스코 등 11종 전면 교체) + 원작 1부 고증 P0 수정',
+    ],
+  },
+  {
     version: 'v1.3.0',
     date: '2026. 11. 26.',
-    isLatest: true,
+    isLatest: false,
     platform: 'macOS .dmg · Windows x64 .zip',
     sizeText: 'DMG 325 MB / ZIP 303 MB',
     downloads: [
@@ -222,7 +248,6 @@ export const PORTAL_RELEASES: PortalRelease[] = [
         label: 'macOS DMG',
         href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
         filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
-        primary: true,
       },
       {
         label: 'Windows ZIP',
@@ -231,7 +256,7 @@ export const PORTAL_RELEASES: PortalRelease[] = [
       },
     ],
     highlights: [
-      '순수 7카드(약·강·특·광역·방어 + 고기·술) 자유 비율 20장 덱 & 전 캐릭터 고유 5태그 필살기 커맨드 체계 완성',
+      '순수 7카드(약·강·특·광역·방어 + 고기·술) 자유 비율 덱 & 전 캐릭터 고유 5태그 필살기 커맨드 체계 완성',
       '대항해시대풍 7일 주기 랜덤 한정 상점: 선술집 고기·술 카드(0~3장) 및 보급창 해루석 그물탄 등 항구별 희귀 재고 순환',
       '진영별 적대 거점 입항 제한 & 요새 강습 시스템: 해적은 해군 지부(쉘즈타운~뉴 마린포드) 강습으로 경험치·현상금(WANTED) 파밍, 해군·헌터는 해적 요새(아론파크~하치노스) 토벌로 명성·해군 전공·승진 획득 (제압 시 7일 주기 개방)',
       '1~4부(이스트 블루~알라바스타~하늘섬·워터세븐·에니에스 로비~스릴러 바크·샤본디 제도) 전 36개 아크 원작 만화책 고증 교정 및 진행 블로커 전면 해결',
@@ -251,9 +276,9 @@ export const PORTAL_FAQS: PortalFaq[] = [
       '압축을 모두 푼 폴더 안에서 <code>OnePieceGrandVoyage.exe</code>를 실행한 뒤, 창 왼쪽의 <strong>추가 정보</strong> → <strong>실행</strong> 버튼을 누르시면 정상 실행됩니다.',
   },
   {
-    question: '덱은 어떻게 짜고, 필살기는 어떻게 발동하나요?',
+    question: '덱은 어떻게 짜고, 25장 덱사와 필살기는 어떻게 작동하나요?',
     answer:
-      '전투 덱은 오직 7종(약·강·특·광역·방어 + 선술집에서 사 모으는 고기·술)의 비율을 20장 범위 내에서 원하는 대로 조합합니다. 각 캐릭터마다 고유한 5태그 필살기 커맨드(예: 강→강, 약→약→강, 광역→특→강)가 배정되어 있어, 손패의 카드를 커맨드 순서에 맞춰 슬롯에 꽂고 <code>Space</code>로 격돌하면 필살기와 컷인이 발동합니다.',
+      '전투 덱은 오직 7종(약·강·특·광역·방어 + 선술집에서 사 모으는 고기·술)의 비율을 25장 범위 내에서 원하는 대로 조합합니다. 아군과 적군 모두 25장 덱으로 싸우며, 1턴에는 <code>R</code> 키로 첫 패를 무료 셔플할 수 있습니다. 사용한 카드만 폐기되고 미사용 카드는 손패에 남으며, 덱과 손패가 모두 0장이 되면 덱사로 승패가 결정됩니다. 각 캐릭터의 5태그 커맨드 순서에 맞춰 카드를 배치하고 <code>Space</code>로 격돌하면 필살기와 컷인이 발동합니다.',
   },
   {
     question: '해적이나 해군으로 시작하면 적대 항구는 아예 못 들어가나요?',
