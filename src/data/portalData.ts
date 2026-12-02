@@ -120,7 +120,7 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     badge: 'MACOS UNIVERSAL',
     title: 'macOS 설치용 패키지 (.dmg)',
     version: 'v1.3.1',
-    sizeText: '327 MB',
+    sizeText: '328 MB',
     summary:
       'Unity 6 기반 단독 실행 앱번들(ONE PIECE GRAND VOYAGE.app)과 응용 프로그램 링크가 담긴 macOS용 디스크 이미지입니다.',
     image: './media/shot_port_plaza.jpg',
@@ -216,7 +216,7 @@ export const PORTAL_RELEASES: PortalRelease[] = [
     date: '2026. 12. 01.',
     isLatest: true,
     platform: 'macOS .dmg · Windows x64 .zip',
-    sizeText: 'DMG 327 MB / ZIP 305 MB',
+    sizeText: 'DMG 328 MB / ZIP 305 MB',
     downloads: [
       {
         label: 'macOS DMG',
@@ -235,6 +235,7 @@ export const PORTAL_RELEASES: PortalRelease[] = [
       '1턴 한정 무료 첫 패 셔플([R], 덱 소모 0장) · 상단 2줄 실시간 내 덱/적 덱 현황 HUD · 잔여 5장 이하 경고 펄스 & 마지막 손패 경고 배너 · 결과 보고서 [덱 소진 승부] 연출 추가',
       '초반~중반 다수 전위(부관·쫄병) 체력 밸런스 보정으로 25장 전략 템포 최적화 (보스 체력 위압감 유지)',
       '스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성 (CP9·T본·파시피스타·디스코 등 11종 전면 교체) + 원작 1부 고증 P0 수정',
+      '인게임 뉴스쿠(News Coo) 자동 업데이트 체크 & 새 버전 안내 팝업 추가: 타이틀 화면에서 새 버전 출시를 자동 감지해 패치 노트와 OS별 바로 받기 링크를 안내하며, 기존 세이브 파일은 PC에 자동 유지됩니다',
     ],
   },
   {
