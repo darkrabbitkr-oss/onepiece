@@ -172,9 +172,34 @@ button {
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  padding: 20px 16px;
-  gap: 24px;
+  padding: 18px 16px;
+  gap: 18px;
+  overflow-y: auto;
   z-index: 40;
+}
+
+.hub-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-ui);
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.hub-back-link:hover {
+  border-color: var(--gold);
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.hub-back-link .icon {
+  color: var(--gold);
 }
 
 .brand-lockup {
@@ -202,7 +227,7 @@ button {
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--ink);
@@ -308,17 +333,94 @@ button {
 /* Main Content Container */
 .main-content {
   min-width: 0;
-  padding: 28px clamp(20px, 4vw, 48px) 64px;
+  padding: 20px clamp(20px, 4vw, 48px) 64px;
   max-width: 1220px;
   width: 100%;
   margin: 0 auto;
 }
 
-.page-section {
-  padding-top: 48px;
+/* Unified Darkrabbit Hub Breadcrumb & Game Switcher Bar */
+.portal-hub-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
-.page-section:first-child {
+.hub-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+  font-family: var(--font-ui);
+  font-size: 0.83rem;
+}
+
+.hub-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  transition: opacity 0.15s ease;
+}
+
+.hub-home-link:hover {
+  opacity: 0.85;
+}
+
+.hub-bar-sep {
+  color: var(--ink-subtle);
+}
+
+.hub-bar-current {
+  color: var(--ink);
+}
+
+.hub-bar-games {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hub-game-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.hub-game-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background: var(--surface-hover);
+}
+
+.hub-game-tab.is-active {
+  background: var(--crimson-soft);
+  border-color: rgba(214, 40, 57, 0.42);
+  color: var(--ink);
+}
+
+.page-section {
+  padding-top: 48px;
+  scroll-margin-top: 24px;
+}
+
+.page-section:first-of-type {
   padding-top: 0;
 }
 
@@ -1798,6 +1900,7 @@ button {
   gap: 8px;
 }
 
+.arrow-top,
 .arrow-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -1940,6 +2043,22 @@ button {
   color: var(--ink-subtle);
 }
 
+.footer-links-inline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links-inline a {
+  color: var(--ink-muted);
+  transition: color 0.15s ease;
+}
+
+.footer-links-inline a:hover {
+  color: var(--gold);
+}
+
 /* Cinema Modal & Lightbox */
 .modal-backdrop {
   position: fixed;
@@ -2062,6 +2181,10 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .page-section {
+    scroll-margin-top: 72px;
+  }
+
   .sidebar {
     display: none;
     position: fixed;
@@ -2093,21 +2216,50 @@ button {
   .mobile-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font-family: var(--font-display);
-    font-size: 0.96rem;
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+
+  .mobile-brand span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mobile-brand img {
     width: 30px;
     height: 30px;
     border-radius: 7px;
+    flex-shrink: 0;
   }
 
   .mobile-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mobile-hub-btn {
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .mobile-hub-btn:hover {
+    border-color: var(--gold);
+    background: var(--surface-hover);
   }
 
   .icon-btn {
@@ -2141,7 +2293,17 @@ button {
 
 @media (max-width: 640px) {
   .main-content {
-    padding: 18px 16px 48px;
+    padding: 16px 16px 48px;
+  }
+
+  .portal-hub-bar {
+    padding: 8px 11px;
+    gap: 8px;
+  }
+
+  .hub-bar-sep,
+  .hub-bar-current {
+    display: none;
   }
 
   .hero-card {

@@ -4,6 +4,7 @@ import {
   PORTAL_META,
   PORTAL_PREVIEWS,
   PORTAL_RELEASES,
+  PORTAL_SYSTEMS,
   PORTAL_VIDEOS,
   type PortalVideo,
 } from './data/portalData';
@@ -18,7 +19,7 @@ import {
 } from './ownerStats';
 
 type ThemeMode = 'dark' | 'light';
-type PlatformFilter = 'all' | 'macos' | 'windows';
+type PlatformFilter = 'all' | 'windows' | 'macos' | 'android' | 'web';
 
 const THEME_KEY = 'opgv-portal-theme';
 
@@ -73,7 +74,7 @@ function detectPrimaryDownload(): { label: string; href: string; filename: strin
   }
   if (/Windows|Win64|WOW64/i.test(ua)) {
     return {
-      label: 'Windows 설치파일 (.exe) 받기',
+      label: 'Windows EXE 받기',
       href: PORTAL_META.winExeUrl,
       filename: PORTAL_META.winExeFilename,
     };
@@ -115,10 +116,14 @@ function mount(): void {
   root.innerHTML = `
     <header class="mobile-bar">
       <a class="mobile-brand" href="#discover">
-        <img src="./media/icon.png" alt="ONE PIECE : GRAND VOYAGE 아이콘" />
+        <img src="./media/icon.png" alt="원피스 : 위대한 항해 아이콘" />
         <span>${PORTAL_META.shortTitle}</span>
       </a>
       <div class="mobile-actions">
+        <a class="mobile-hub-btn" href="https://darkrabbitkr-oss.github.io/" aria-label="Darkrabbit 메인 허브로 이동">
+          ${ICONS.home(15)}
+          <span>메인</span>
+        </a>
         <button class="icon-btn" id="mobile-theme-btn" type="button" aria-label="테마 전환">
           ${currentTheme === 'dark' ? ICONS.sun(17) : ICONS.moon(17)}
         </button>
@@ -130,17 +135,23 @@ function mount(): void {
 
     <div class="portal-shell">
       <aside class="sidebar" id="portal-sidebar" aria-label="주요 탐색">
+        <a class="hub-back-link" href="https://darkrabbitkr-oss.github.io/">
+          ${ICONS.arrowLeft(14)}
+          <span>Darkrabbit 메인 허브</span>
+        </a>
+
         <a class="brand-lockup" href="#discover">
-          <img class="brand-icon" src="./media/icon.png" alt="ONE PIECE : GRAND VOYAGE 앱 아이콘" />
+          <img class="brand-icon" src="./media/icon.png" alt="원피스 : 위대한 항해 앱 아이콘" />
           <div class="brand-copy">
             <span class="brand-name">${PORTAL_META.shortTitle}</span>
-            <span class="brand-tag">대항해 · 카드 콤보 SLG</span>
+            <span class="brand-tag">대항해 · 카드 콤보 RPG</span>
           </div>
         </a>
 
         <nav class="nav-group" id="sidebar-nav">
           <a class="nav-link is-active" href="#discover" data-nav="discover">${ICONS.home(17)}<span>홈 · 소개</span></a>
-          <a class="nav-link" href="#controls" data-nav="controls">${ICONS.gamepad(17)}<span>시스템 · 조작</span></a>
+          <a class="nav-link" href="#systems" data-nav="systems">${ICONS.cube(17)}<span>핵심 시스템</span></a>
+          <a class="nav-link" href="#controls" data-nav="controls">${ICONS.gamepad(17)}<span>조작 가이드</span></a>
           <a class="nav-link" href="#videos" data-nav="videos">${ICONS.film(17)}<span>영상관</span></a>
           <a class="nav-link" href="#editions" data-nav="editions">${ICONS.monitor(17)}<span>플랫폼</span></a>
           <a class="nav-link" href="#preview" data-nav="preview">${ICONS.grid(17)}<span>미리보기</span></a>
@@ -166,12 +177,27 @@ function mount(): void {
       </aside>
 
       <main class="main-content" id="main-content">
+        <nav class="portal-hub-bar" aria-label="Darkrabbit 스튜디오 탐색">
+          <div class="hub-bar-left">
+            <a class="hub-home-link" href="https://darkrabbitkr-oss.github.io/">
+              ${ICONS.arrowLeft(14)}
+              <span>Darkrabbit 메인 허브</span>
+            </a>
+            <span class="hub-bar-sep" aria-hidden="true">/</span>
+            <span class="hub-bar-current">${PORTAL_META.gameTitle}</span>
+          </div>
+          <div class="hub-bar-games">
+            <a class="hub-game-tab" href="https://darkrabbitkr-oss.github.io/eyeshield21/">아이실드 21</a>
+            <span class="hub-game-tab is-active" aria-current="page">원피스 : 위대한 항해</span>
+          </div>
+        </nav>
+
         <section id="discover" class="page-section">
           <div class="hero-card">
             <img class="hero-bg-pixel" src="./media/bg_grand_voyage_hero.jpg" alt="고잉 메리호 위대한 항로 키비주얼" />
             <div class="hero-scrim"></div>
             <div class="hero-inner">
-              <img class="hero-logo-img" src="./media/logo_onepiece_gv.png" alt="ONE PIECE : GRAND VOYAGE 로고" />
+              <img class="hero-logo-img" src="./media/logo_onepiece_gv.png" alt="원피스 : 위대한 항해 로고" />
               <h1 class="hero-title">${PORTAL_META.heroHeadline}</h1>
               <p class="hero-copy">${PORTAL_META.heroDescription}</p>
               <div class="hero-cta-row">
@@ -179,14 +205,14 @@ function mount(): void {
                   ${ICONS.playSolid(14)}
                   <span>웹에서 바로 플레이</span>
                 </a>
-                <a class="btn-secondary" href="${primaryDl.href}" download="${primaryDl.filename}">
-                  ${ICONS.download(15)}
-                  <span>${primaryDl.label}</span>
-                </a>
                 <button class="btn-secondary" id="open-hero-trailer" type="button">
                   ${ICONS.film(15)}
                   <span>소개 영상 · 00:32</span>
                 </button>
+                <a class="btn-secondary" href="#controls">
+                  ${ICONS.gamepad(16)}
+                  <span>전투 · 조작 가이드</span>
+                </a>
               </div>
             </div>
           </div>
@@ -194,58 +220,90 @@ function mount(): void {
           <div class="app-strip">
             <div class="app-strip-top">
               <div class="app-identity">
-                <img class="app-icon-lg" src="./media/icon.png" alt="ONE PIECE : GRAND VOYAGE 아이콘" />
+                <img class="app-icon-lg" src="./media/icon.png" alt="원피스 : 위대한 항해 아이콘" />
                 <div class="app-title-stack">
                   <h2>${PORTAL_META.gameTitle}</h2>
                   <div class="app-meta-line">
                     <span class="pill pill-crimson tabular">${PORTAL_META.latestVersion}</span>
                     <span class="pill pill-gold tabular" id="owner-total-pill" hidden></span>
-                    <span>대항해시대풍 항해 SLG · 순수 7카드 콤보 · 원작 1~4부 36아크</span>
+                    <span>대항해시대풍 전략 RPG · 전 147명 플레이어블 · 25장 정통 덱사 · Wave 5 정상결전 완결</span>
                   </div>
                 </div>
               </div>
-              <a class="btn-primary" href="${PORTAL_META.webPlayUrl}">
-                ${ICONS.playSolid(14)}
-                <span>웹에서 바로 플레이</span>
+              <a class="btn-primary" href="${primaryDl.href}" download="${primaryDl.filename}">
+                ${ICONS.download(16)}
+                <span>${primaryDl.label}</span>
               </a>
             </div>
 
             <div class="specs-bar">
               <div class="spec-cell">
-                <span class="spec-label">세계 · 항구</span>
-                <span class="spec-value tabular">95개 섬 · 12적대 거점</span>
+                <span class="spec-label">플레이어블 · 세력</span>
+                <span class="spec-value tabular">전 147명 · 15개 세력 자유 선택</span>
               </div>
               <div class="spec-cell">
                 <span class="spec-label">덱 · 필살기 체계</span>
-                <span class="spec-value tabular">순수 7카드 · 5태그 조합</span>
+                <span class="spec-value tabular">순수 7카드 25장 · 569종 콤보</span>
               </div>
               <div class="spec-cell">
-                <span class="spec-label">원작 스토리</span>
-                <span class="spec-value tabular">1~4부 36아크 완비</span>
+                <span class="spec-label">원작 스토리 · 아트워크</span>
+                <span class="spec-value tabular">제1부 46아크 · 컬러 CG 101종</span>
               </div>
               <div class="spec-cell">
-                <span class="spec-label">지원 플랫폼</span>
-                <span class="spec-value">웹(WebGL) · Win · macOS · Android</span>
+                <span class="spec-label">지원 환경 · 세이브</span>
+                <span class="spec-value">Win · Mac · APK · Web (3중 저장)</span>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="systems" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">핵심 시스템 · v1.4.0 주요 특징</h2>
+              <p class="section-desc">삼국지식 전 캐릭터 147명 자유 출항과 Wave 5 정상결전 제1부 완결부터 순수 7카드 25장 대칭 덱사, 95개 섬 실시간 항해·거점 강습까지 최신 빌드의 핵심 특징입니다.</p>
+            </div>
+            <a class="btn-chip" href="#downloads">
+              <span>${PORTAL_META.latestVersion} 패치 내역</span>${ICONS.arrowRight(13)}
+            </a>
+          </div>
+
+          <div class="ctrl-pillar-grid">
+            ${PORTAL_SYSTEMS.map((sys) => {
+              const pillCls =
+                sys.pillTone === 'crimson'
+                  ? 'pill pill-crimson'
+                  : sys.pillTone === 'gold'
+                    ? 'pill pill-gold'
+                    : 'pill';
+              return `
+                <article class="ctrl-pillar-card">
+                  <div class="ctrl-pillar-head">
+                    <span class="${pillCls}">${sys.pillLabel}</span>
+                    <h3>${sys.title}</h3>
+                  </div>
+                  <p>${sys.description}</p>
+                </article>
+              `;
+            }).join('')}
           </div>
         </section>
 
         <section id="controls" class="page-section">
           <div class="section-header">
             <div>
-              <h2 class="section-title">순수 7카드 덱 · 5태그 필살기 · 거점 강습</h2>
-              <p class="section-desc">단 7종류의 카드로 20장 덱을 자유롭게 짜고, 캐릭터별 고유 커맨드와 대항해시대식 7일 주기 항해 루프를 즐깁니다.</p>
+              <h2 class="section-title">전투 규칙 · 조작 가이드</h2>
+              <p class="section-desc">단 7종류의 카드로 25장 대칭 덱을 자유롭게 구성하고, 1턴 무료 첫 패 셔플과 캐릭터별 5태그 콤보 커맨드로 승부합니다.</p>
             </div>
-            <a class="btn-chip" href="#videos">
-              <span>실플레이 영상 보기</span>${ICONS.arrowRight(13)}
+            <a class="btn-chip" href="${PORTAL_META.webPlayUrl}">
+              <span>웹에서 바로 체험</span>${ICONS.arrowRight(13)}
             </a>
           </div>
 
           <div class="ctrl-guide-deck">
             <div class="ctrl-keycap-board" aria-label="핵심 카드 태그 및 단축키">
               <div class="ctrl-hand-col">
-                <span class="ctrl-hand-label">기본 전투 5태그 (20장 자유 비율)</span>
+                <span class="ctrl-hand-label">기본 전투 5태그 + 서포트 (25장 자유 비율)</span>
                 <div class="keycap-rows">
                   <div class="keycap-row">
                     <div class="keycap-unit is-gold">
@@ -283,6 +341,7 @@ function mount(): void {
                 <div class="arrow-cluster">
                   <div class="arrow-top">
                     <div class="keycap-unit is-arrow"><kbd>1~5</kbd><span>패 카드 슬롯</span></div>
+                    <div class="keycap-unit is-arrow"><kbd>R</kbd><span>1턴 무료 셔플</span></div>
                   </div>
                   <div class="arrow-bottom">
                     <div class="keycap-unit is-arrow"><kbd>Space</kbd><span>일시정지·격돌</span></div>
@@ -297,9 +356,9 @@ function mount(): void {
               <article class="ctrl-pillar-card">
                 <div class="ctrl-pillar-head">
                   <span class="pill pill-gold">덱 빌딩 완전 자유화</span>
-                  <h3>순수 7카드 20장 비율 조합</h3>
+                  <h3>순수 7카드 25장 비율 조합</h3>
                 </div>
-                <p>이름 다른 수십 장을 모으는 대신 <strong>약·강·특·광역·방어 5기본 카드</strong>와 <strong>뼈 붙은 고기·동료의 술 2서포트</strong>만으로 20장 덱을 짭니다. 강타 위주 폭딜 덱부터 속공·방어·회복 중심 덱까지 자유롭게 구성하세요.</p>
+                <p>이름 다른 수십 장을 모으는 대신 <strong>약·강·특·광역·방어 5기본 카드</strong>와 <strong>뼈 붙은 고기·동료의 술 2서포트</strong>만으로 25장 덱을 짭니다. 강타 위주 폭딜 덱부터 속공·방어·회복 중심 덱까지 자유롭게 구성하세요.</p>
               </article>
 
               <article class="ctrl-pillar-card">
@@ -307,15 +366,15 @@ function mount(): void {
                   <span class="pill pill-crimson">캐릭터별 고유 커맨드</span>
                   <h3>5태그 조합 필살기 · 합체 오의</h3>
                 </div>
-                <p>모든 동료가 각자 다른 5태그 콤보(예: <code>강→강</code>, <code>약→약→강</code>, <code>약→약→특→광역→강</code>)를 가집니다. 순서를 맞춰 카드를 내면 전용 한글 컷인 필살기와 동료 합체 오의가 터집니다.</p>
+                <p>전 147명 무장이 고유 5태그 콤보(총 569종, 예: <code>강→강</code>, <code>약→약→강</code>, <code>약→약→특→광역→강</code>)를 가집니다. 순서를 맞춰 카드를 내면 전용 한글 컷인 필살기와 동료 합체 오의가 터집니다.</p>
               </article>
 
               <article class="ctrl-pillar-card">
                 <div class="ctrl-pillar-head">
-                  <span class="pill">대항해시대풍 주기</span>
-                  <h3>7일 한정 상점 · 적대 거점 강습</h3>
+                  <span class="pill">정통 대칭 덱사</span>
+                  <h3>1턴 무료 셔플 · 미사용 패 유지</h3>
                 </div>
-                <p>선술집 고기·술 카드(0~3장)와 보급창 해루석 그물탄 등은 <strong>7일마다 항구별로 랜덤 재입고</strong>됩니다. 해적은 해군 지부(현상금·EXP), 해군·헌터는 해적 요새(명성·전공)를 강습해 성장할 수 있습니다.</p>
+                <p>아군·적군 모두 25장 덱으로 싸우며 1턴 한정 <kbd>R</kbd> 키로 첫 패를 덱 소모 없이 무료 셔플합니다. 사용한 카드만 폐기되고 안 쓴 패는 손에 남아 콤보 각을 설계할 수 있으며, 덱과 손패가 모두 0장이 되면 덱사 승패가 갈립니다.</p>
               </article>
             </div>
 
@@ -348,7 +407,7 @@ function mount(): void {
             </div>
 
             <div class="ctrl-pad-footnote">
-              <span><strong>단축키 한눈에 보기:</strong> 항해·항구 화면 <code>D</code> 덱 빌더 · <code>N</code> 세계경제신문/수배서 · 전투 중 <code>1~5</code> 손패 배치 · <code>E</code> 턴 넘기기 · <code>Space</code> 합 결산/일시정지 · <code>Tab</code> 선봉 교대 · <code>[1·2·3·4]</code> 전투 휴대품 사용</span>
+              <span><strong>단축키 &amp; 모바일 지원:</strong> 항해·항구 화면 <code>D</code> 덱 빌더 · <code>N</code> 세계경제신문/수배서 · 전투 중 <code>1~5</code> 손패 배치 · <code>R</code> 1턴 무료 셔플 · <code>E</code> 턴 넘기기 · <code>Space</code> 합 결산/일시정지 · <code>Tab</code> 선봉 교대 · 모바일 가로 화면 노치 SafeArea &amp; 2손가락 핀치 줌 지원</span>
             </div>
           </div>
         </section>
@@ -386,14 +445,14 @@ function mount(): void {
           <div class="section-header">
             <div>
               <h2 class="section-title">실행 환경별 배포</h2>
-              <p class="section-desc">macOS와 Windows 64비트용 단독 설치 패키지를 바로 내려받을 수 있습니다.</p>
+              <p class="section-desc">Windows, macOS, Android 설치 파일을 페이지 이동 없이 바로 내려받거나 웹 브라우저에서 즉시 실행하세요.</p>
             </div>
             <div class="filter-pills" id="edition-filters" role="group" aria-label="플랫폼 필터">
               <button class="filter-btn is-active" data-filter="all" type="button">전체 <span class="tabular">4</span></button>
-              <button class="filter-btn" data-filter="web" type="button">웹 플레이</button>
               <button class="filter-btn" data-filter="windows" type="button">Windows</button>
               <button class="filter-btn" data-filter="macos" type="button">macOS</button>
               <button class="filter-btn" data-filter="android" type="button">Android</button>
+              <button class="filter-btn" data-filter="web" type="button">Web</button>
             </div>
           </div>
 
@@ -415,7 +474,7 @@ function mount(): void {
           <div class="section-header">
             <div>
               <h2 class="section-title">다운로드 및 버전 내역</h2>
-              <p class="section-desc">원하는 OS 버튼을 누르면 즉시 파일이 다운로드되며, 최초 실행 보안 해제 가이드를 함께 제공합니다.</p>
+              <p class="section-desc">원하는 플랫폼 버튼을 누르면 즉시 파일이 다운로드되며, macOS 보안 해제 가이드를 함께 제공합니다.</p>
             </div>
           </div>
 
@@ -443,7 +502,11 @@ function mount(): void {
 
         <footer class="portal-footer">
           <span>${PORTAL_META.legalNotice}</span>
-          <a href="#downloads">최신 빌드 ${PORTAL_META.latestVersion}</a>
+          <div class="footer-links-inline">
+            <a href="https://darkrabbitkr-oss.github.io/">Darkrabbit 메인 허브</a>
+            <a href="https://darkrabbitkr-oss.github.io/eyeshield21/">아이실드 21</a>
+            <a href="#downloads">최신 빌드 ${PORTAL_META.latestVersion}</a>
+          </div>
         </footer>
       </main>
     </div>
@@ -451,7 +514,7 @@ function mount(): void {
     <div class="modal-backdrop" id="trailer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-trailer-title">
       <div class="modal-panel">
         <div class="modal-bar">
-          <span class="modal-bar-title" id="modal-trailer-title">원피스 : 위대한 항해 v1.3.1 공식 소개 영상 · 00:32</span>
+          <span class="modal-bar-title" id="modal-trailer-title">원피스 : 위대한 항해 공식 소개 영상 · 00:32</span>
           <button class="modal-close" id="close-trailer-modal" type="button" aria-label="영상 닫기">${ICONS.close(18)}</button>
         </div>
         <div class="modal-video-wrap" id="modal-video-wrap"></div>
@@ -522,7 +585,7 @@ function mount(): void {
       ).join('') +
       `
       <div class="playlist-note">
-        <strong>개발 영상 업데이트:</strong> 실플레이 트레일러와 주요 기능 쇼츠, 후속 스토리(정상전쟁~신세계) 프리뷰가 순차적으로 추가됩니다.
+        <strong>개발 영상 업데이트:</strong> 실플레이 트레일러와 주요 기능 쇼츠, 향후 신세계(2부) 확장 프리뷰가 순차적으로 추가됩니다.
       </div>
     `;
 
@@ -839,7 +902,7 @@ function mount(): void {
     },
     { rootMargin: '-22% 0px -65% 0px', threshold: 0.05 },
   );
-  ['discover', 'controls', 'videos', 'editions', 'preview', 'downloads', 'board'].forEach((id) => {
+  ['discover', 'systems', 'controls', 'videos', 'editions', 'preview', 'downloads', 'board'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) observer.observe(el);
   });

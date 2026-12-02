@@ -4,7 +4,7 @@ const BOARD_REPO = 'darkrabbitkr-oss/onepiece';
 const ISSUES_API_URL = `https://api.github.com/repos/${BOARD_REPO}/issues?state=all&per_page=30`;
 const ISSUES_NEW_URL = `https://github.com/${BOARD_REPO}/issues/new`;
 const ISSUES_LIST_URL = `https://github.com/${BOARD_REPO}/issues`;
-const YOUTUBE_COMMENT_URL = 'https://youtu.be/mYITlp4nokw';
+const YOUTUBE_COMMENT_URL = 'https://youtu.be/TkZAStkXMp8';
 const CACHE_KEY = 'dr-opgv-board-cache-v1';
 const CACHE_TTL_MS = 60_000;
 
@@ -55,22 +55,22 @@ const CATEGORY_META: Record<BoardCategory, CategoryConfig> = {
     label: '버그 제보',
     badgeClass: 'board-badge-bug',
     prefix: '[버그]',
-    titlePlaceholder: '예: 예: 알라바스타 왕가의 묘 보스전 직전 대화 진행이 멈춤',
+    titlePlaceholder: '예: 알라바스타 왕가의 묘 보스전 직전 대화 진행이 멈춤',
     bodyPlaceholder: '발생한 상황, 재현 순서, 사용 중인 기기/환경을 자세히 적어주세요.',
   },
   typo: {
     label: '오타 · 고증',
     badgeClass: 'board-badge-typo',
     prefix: '[오타/고증]',
-    titlePlaceholder: '예: 예: 원작 기술명·현상금·캐릭터 어투 오타 제보',
+    titlePlaceholder: '예: 원작 기술명·현상금·캐릭터 어투 오타 제보',
     bodyPlaceholder: '오타가 보이는 화면 위치와 올바른 표기를 알려주세요.',
   },
   feature: {
     label: '업데이트 희망',
     badgeClass: 'board-badge-feature',
     prefix: '[업데이트 희망]',
-    titlePlaceholder: '예: 새 작전 플레이 추가 또는 편의 기능 제안',
-    bodyPlaceholder: '추가되길 원하는 기능, 전술, 밸런스 의견을 적어주세요.',
+    titlePlaceholder: '예: 신규 캐릭터 콤보 추가 또는 항해 편의 기능 제안',
+    bodyPlaceholder: '추가되길 원하는 기능, 캐릭터·덱 밸런스 의견을 적어주세요.',
   },
   feedback: {
     label: '자유 의견',

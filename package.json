@@ -1,9 +1,9 @@
 {
   "name": "onepiece-portal",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
-  "description": "ONE PIECE : GRAND VOYAGE — Official Fan-Game Showcase & Download Portal",
+  "description": "원피스 : 위대한 항해 (ONE PIECE : GRAND VOYAGE) — Official Fan-Game Showcase & Download Portal",
   "scripts": {
     "dev": "vite --port 5175",
     "build": "tsc --noEmit && vite build",

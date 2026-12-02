@@ -65,9 +65,17 @@ export interface PortalFaq {
   answer: string;
 }
 
+export interface PortalSystemCard {
+  id: string;
+  pillLabel: string;
+  pillTone: 'gold' | 'crimson' | 'default';
+  title: string;
+  description: string;
+}
+
 export const PORTAL_META = {
-  gameTitle: 'ONE PIECE : GRAND VOYAGE',
-  shortTitle: 'GRAND VOYAGE',
+  gameTitle: '원피스 : 위대한 항해',
+  shortTitle: '원피스 : 위대한 항해',
   heroHeadline: '위대한 항로를 가르는 7카드의 일격.',
   heroDescription:
     '삼국지식 전 캐릭터 147명 자유 선택(나미·츄·해군·칠무해·사황·초신성 포함), 대항해시대풍 95개 항구 실시간 항해·교역, 순수 7카드 25장 대칭 정통 덱사(Deck-Out) 배틀, 그리고 이스트 블루부터 마린포드 정상결전·3D2Y(Wave 5)까지 원피스 제1부 전 46아크와 100% 원작 컬러 만화 초상화·CG를 한 편에 담았습니다.',
@@ -86,6 +94,57 @@ export const PORTAL_META = {
   legalNotice:
     '비영리·비상업 개인 팬메이드 프로젝트 · ONE PIECE © Eiichiro Oda / Shueisha · Toei Animation',
 };
+
+export const PORTAL_SYSTEMS: PortalSystemCard[] = [
+  {
+    id: 'rtk-all-147',
+    pillLabel: 'NEW · 삼국지 무장제 147명',
+    pillTone: 'crimson',
+    title: '전 캐릭터 147명 자유 출항 & 거병·독립',
+    description:
+      '루피뿐 아니라 나미·츄(아론 일당)·해군 3대장·가프·센고쿠·칠무해·사황·초신성·재야 무장까지 전 147명 누구로든 출항합니다. 7개 세력 탭·역할 필터·정렬·실시간 검색과 선술집 거병·독립 선언, 전 15개 세력 간부/선원 플레이를 모두 지원합니다.',
+  },
+  {
+    id: 'wave5-summit-war',
+    pillLabel: 'NEW · Wave 5 제1부 완결',
+    pillTone: 'crimson',
+    title: '아마존 릴리~마린포드 정상결전·3D2Y 46아크',
+    description:
+      '후샤 마을부터 알라바스타·하늘섬·워터세븐·에니에스 로비·스릴러 바크·샤본디 제도를 거쳐 아마존 릴리·임펠 다운·마린포드 정상결전·루스카이나 3D2Y까지 원피스 제1부 전 46아크 대서사를 완결했습니다.',
+  },
+  {
+    id: 'deck-out-25',
+    pillLabel: '정통 25장 대칭 덱사',
+    pillTone: 'gold',
+    title: '순수 7카드 25장 덱 & 569종 5태그 콤보',
+    description:
+      '약·강·특·광역·방어 5기본 카드와 고기·술 2서포트로 25장 덱을 자유롭게 구성합니다. 1턴 무료 첫 패 셔플([R])과 미사용 패 유지, 캐릭터별 고유 5태그 필살기 커맨드·합체 오의로 치열한 대칭 덱사 심리전을 펼칩니다.',
+  },
+  {
+    id: 'colored-manga-art',
+    pillLabel: '원작 고증 · 100% 컬러 만화',
+    pillTone: 'gold',
+    title: '컬러 만화 초상화 307종 & 스토리 CG 101종',
+    description:
+      '전 147명 플레이어블 무장과 스토리 보스·전위 100%에 원작 디지털 컬러 만화 기반 PC-98 도트 초상화(307종)를 적용하고, Wave 5 신규 24종을 포함한 총 101종의 컬러 만화 스토리 CG를 수록했습니다.',
+  },
+  {
+    id: 'great-voyage-world',
+    pillLabel: '대항해시대풍 · 95개 섬',
+    pillTone: 'default',
+    title: '실시간 항해·교역 · 7일 한정 상점 & 요새 강습',
+    description:
+      '95개 항구와 캄 벨트를 항해하며 특산품 교역과 7일 주기 랜덤 한정 상점(고기·술·해루석 그물탄)을 이용합니다. 해적은 해군 지부(현상금·EXP), 해군·헌터는 해적 요새(명성·계급)를 강습해 세력을 키웁니다.',
+  },
+  {
+    id: 'endgame-crossplay',
+    pillLabel: '엔드 콘텐츠 · 3중 영구 저장',
+    pillTone: 'default',
+    title: '4대 시련 · 무한 임펠 다운 & 웹·PC·모바일 지원',
+    description:
+      '버스터 콜 생존전·무회복 지옥·랜덤 로그포스·무한 임펠 다운으로 육성한 덱을 시험하세요. WebGL(/play/)에서는 LocalStorage + IndexedDB + .json 백업 3중 영구 저장을 지원하며 v1.3.1 기존 세이브도 완벽 호환됩니다.',
+  },
+];
 
 export const PORTAL_VIDEOS: PortalVideo[] = [
   {
@@ -246,6 +305,13 @@ export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
       '버스터 콜 생존전, 무회복 지옥, 랜덤 로그포스, 무한 임펠 다운까지 덱과 캐릭터 육성을 극한으로 시험할 수 있습니다.',
     image: './media/shot_challenge.jpg',
   },
+  {
+    id: 'title-screen',
+    title: '원피스 : 위대한 항해 타이틀 & 뉴스쿠 공지',
+    caption:
+      '고잉 메리호 픽셀 키비주얼 위에서 스토리·자유 모드(전 147명)·챌린지·이어하기와 인게임 뉴스쿠 업데이트 알림을 바로 확인합니다.',
+    image: './media/shot_title.jpg',
+  },
 ];
 
 export const PORTAL_RELEASES: PortalRelease[] = [
@@ -317,20 +383,9 @@ export const PORTAL_RELEASES: PortalRelease[] = [
     version: 'v1.3.0',
     date: '2026. 11. 26.',
     isLatest: false,
-    platform: 'macOS .dmg · Windows x64 .zip',
-    sizeText: 'DMG 325 MB / ZIP 303 MB',
-    downloads: [
-      {
-        label: 'macOS DMG',
-        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
-        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-macOS.dmg',
-      },
-      {
-        label: 'Windows ZIP',
-        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.0/ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
-        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.0-Windows-x64.zip',
-      },
-    ],
+    platform: 'macOS · Windows (이전 아카이브)',
+    sizeText: '이전 업데이트',
+    downloads: [],
     highlights: [
       '순수 7카드(약·강·특·광역·방어 + 고기·술) 자유 비율 덱 & 전 캐릭터 고유 5태그 필살기 커맨드 체계 완성',
       '대항해시대풍 7일 주기 랜덤 한정 상점: 선술집 고기·술 카드(0~3장) 및 보급창 해루석 그물탄 등 항구별 희귀 재고 순환',
