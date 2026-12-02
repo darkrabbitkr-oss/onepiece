@@ -1,0 +1,14 @@
+{
+  "version": "1.3.1",
+  "releasedAt": "2026-12-01",
+  "downloadUrl": "https://darkrabbitkr-oss.github.io/onepiece/#downloads",
+  "macUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg",
+  "winUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip",
+  "summary": "25장 대칭 정통 덱사 · 첫 패 무료 셔플 · 100% 원작 컬러 만화 초상화 · 인게임 업데이트 안내",
+  "notes": [
+    "아군·적군 대칭 25장 정통 덱사(Deck-Out) 전투 규칙 & 1턴 무료 첫 패 셔플([R])",
+    "2줄 실시간 덱 현황 HUD · 잔여 5장 이하 경고 펄스 · 마지막 손패 경고 & 덱사 전용 연출",
+    "스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성",
+    "타이틀 화면 뉴스쿠(News Coo) 자동 업데이트 체크 & 새 버전 안내 팝업 추가"
+  ]
+}
