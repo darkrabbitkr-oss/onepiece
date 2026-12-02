@@ -1,34 +1,44 @@
 {
-  "version": "1.3.1",
-  "releasedAt": "2026-12-01",
+  "version": "1.4.0",
+  "releasedAt": "2026-12-02",
   "downloadUrl": "https://darkrabbitkr-oss.github.io/onepiece/#downloads",
-  "macUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg",
-  "winUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe",
-  "androidUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk",
-  "summary": "25장 정통 덱사 · 컬러 만화 초상화 100% · 뉴스쿠 공지 게시판 · Windows 설치파일(.exe) & Android(.apk) 지원",
+  "macUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.4.0/ONE-PIECE-GRAND-VOYAGE-v1.4.0-macOS.dmg",
+  "winUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.4.0/ONE-PIECE-GRAND-VOYAGE-v1.4.0-Setup.exe",
+  "androidUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.4.0/ONE-PIECE-GRAND-VOYAGE-v1.4.0-Android.apk",
+  "summary": "삼국지식 전 캐릭터 147명 자유 플레이 · 메인 스토리 Wave 5 정상결전(아마존 릴리~3D2Y) 제1부 완결 · 신규 컬러 만화 CG 24종 & 초상화 23종",
   "notes": [
-    "아군·적군 대칭 25장 정통 덱사(Deck-Out) 전투 규칙 & 1턴 무료 첫 패 셔플([R])",
-    "스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성",
-    "타이틀 화면 뉴스쿠(News Coo) 공지사항 · 버전별 업데이트 내역 게시판 & 새 버전 알림 추가",
-    "Windows 원클릭 설치파일(.exe, 설치 후 바로 실행) 및 Android ARM64(.apk, 핀치 줌·노치 SafeArea·터치 최적화) 정식 지원"
+    "삼국지 무장 선택 UI: 나미·츄·해군 3대장·칠무해·사황·초신성 등 전 147명 누구로든 출항(세력·역할 필터, 정렬, 실시간 검색, 거병·독립)",
+    "메인 스토리 Wave 5 정상결전 사가 10아크 완결: 아마존 릴리 → 임펠 다운 → 마린포드 정상결전 → 3D2Y 제1부 에필로그",
+    "원작 디지털 컬러 만화 기반 Wave 5 스토리 CG 24종 & 신규 무장 초상화 23종 추가 (전 147명 100% 초상화·25장 덱 완비)",
+    "기존 v1.3.1 세이브 파일은 Windows · macOS · Android · WebGL 모두 그대로 보존 및 호환"
   ],
   "notices": [
     {
-      "id": "2026-12-01-v131-web-exe-android",
+      "id": "2026-12-02-v140-allchars-wave5",
       "tag": "공지",
-      "date": "2026-12-01",
-      "title": "웹 브라우저 바로 플레이(/play/) · Windows 설치파일(.exe) · Android(.apk) 정식 오픈!",
+      "date": "2026-12-02",
+      "title": "v1.4.0 대형 업데이트: 전 캐릭터 147명 자유 선택 · Wave 5 정상결전(1부 완결) 공개!",
       "lines": [
-        "설치 없이 브라우저에서 바로 즐기는 웹 플레이 버전(darkrabbitkr-oss.github.io/onepiece/play/)이 열렸습니다. IndexedDB + LocalStorage 이중 영구 저장과 .json 백업/복원을 지원합니다.",
-        "Windows 원클릭 설치파일(Setup.exe, 설치 직후 바로 실행)과 Android 64비트 ARM64 APK(핀치 줌·노치 SafeArea·터치 최적화)도 함께 공개되었습니다.",
-        "새 버전을 덮어 설치해도 기존 세이브 파일은 PC·스마트폰·브라우저에 그대로 보존됩니다."
+        "삼국지 무장제 스타일의 [전 캐릭터 자유 선택]이 열렸습니다! 루피뿐만 아니라 나미, 츄(아론 일당), 해군, 칠무해, 사황 등 147명 누구로든 25장 전용 덱으로 출항하고 거병·독립할 수 있습니다.",
+        "메인 스토리 Wave 5 [정상결전 사가 — 아마존 릴리 · 임펠 다운 · 마린포드 · 3D2Y] 10아크와 원작 컬러 만화 스토리 CG 24종으로 원피스 제1부 대서사가 완결됩니다.",
+        "웹 바로 플레이(/play/) · Windows(.exe) · macOS(.dmg) · Android(.apk) 모두 v1.4.0으로 갱신되었으며, 기존 v1.3.1 세이브는 덮어 설치해도 그대로 유지됩니다."
+      ]
+    },
+    {
+      "id": "2026-12-01-v131-web-exe-android",
+      "tag": "안내",
+      "date": "2026-12-01",
+      "title": "웹 브라우저 바로 플레이(/play/) · Windows 설치파일(.exe) · Android(.apk) 지원",
+      "lines": [
+        "설치 없이 브라우저에서 바로 즐기는 웹 플레이 버전(darkrabbitkr-oss.github.io/onepiece/play/)은 IndexedDB + LocalStorage 이중 영구 저장과 .json 백업/복원을 지원합니다.",
+        "Windows 원클릭 설치파일(Setup.exe)과 Android 64비트 ARM64 APK(핀치 줌·노치 SafeArea·터치 최적화)로 언제 어디서나 항해를 이어갈 수 있습니다."
       ]
     },
     {
       "id": "2026-12-01-deckout-tips",
-      "tag": "안내",
+      "tag": "팁",
       "date": "2026-12-01",
-      "title": "v1.3.1 25장 대칭 정통 덱사 전투 핵심 팁",
+      "title": "25장 대칭 정통 덱사 전투 핵심 팁",
       "lines": [
         "1턴 한정 [R] 키(모바일: 교환 버튼)로 선택하지 않은 첫 패를 기력 0 · 덱 소모 0장으로 무료 셔플할 수 있습니다.",
         "사용한 카드만 폐기되고 안 쓴 카드는 손패에 유지되므로, 5태그 필살기 콤보 각을 아껴두는 운영이 유리합니다.",
@@ -37,6 +47,18 @@
     }
   ],
   "changelog": [
+    {
+      "version": "1.4.0",
+      "date": "2026-12-02",
+      "title": "전 캐릭터 147명 자유 플레이(삼국지 무장제) · 메인 스토리 Wave 5 정상결전 제1부 완결",
+      "notes": [
+        "삼국지 무장 선택 화면 신설: 전 147명 무장 세력별 탭(7종) · 역할 필터 · 정렬 · 실시간 검색(나미/츄 등) · 랜덤 선택 · 25장 전용 덱 미리보기",
+        "전 15개 세력 개방 및 간부/선원 신분 출항 지원 (세력 동료 합류 요청 · 선술집 거병/독립 선언 · 전 캐릭터 25장 덱 & 569종 콤보)",
+        "메인 스토리 Wave 5 정상결전 사가 10아크 완결: 아마존 릴리(2) · 임펠 다운(3) · 마린포드 정상결전(4) · 3D2Y 제1부 완결(1)",
+        "원작 디지털 컬러 만화 기반 Wave 5 스토리 CG 24종 및 신규 무장 초상화 23종(총 307종) 추가, 마린포드 센고쿠·가프 최상위 전위 구현",
+        "세이브 슬롯 주인공 초상화·무장명·소속 표시 및 v1.3.1 세이브 완벽 호환"
+      ]
+    },
     {
       "version": "1.3.1",
       "date": "2026-12-01",
