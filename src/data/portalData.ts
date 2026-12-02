@@ -20,7 +20,7 @@ export interface PortalActionLink {
 
 export interface PortalEdition {
   id: string;
-  platformKey: 'windows' | 'macos' | 'android';
+  platformKey: 'web' | 'windows' | 'macos' | 'android';
   platformLabel: string;
   badge: string;
   title: string;
@@ -72,15 +72,13 @@ export const PORTAL_META = {
   heroDescription:
     '대항해시대풍 실시간 95개 항구 항해·교역, 순수 7카드(약·강·특·광역·방어 + 고기·술) 25장 대칭 정통 덱사(Deck-Out) 배틀 & 첫 패 무료 셔플, 7일 주기 한정 보급·선술집 카드 상점, 진영별 적대 거점 강습, 1~4부 원작 만화책 36아크 및 전 보스·전위 100% 컬러 만화 초상화를 한 편에 담았습니다.',
   latestVersion: 'v1.3.1',
+  webPlayUrl: './play/',
   dmgDirectUrl:
     'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
   dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
   winExeUrl:
     'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
   winExeFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
-  winZipUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
-  winZipFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
   androidApkUrl:
     'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
   androidApkFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
@@ -120,6 +118,22 @@ export const PORTAL_VIDEOS: PortalVideo[] = [
 
 export const PORTAL_EDITIONS: PortalEdition[] = [
   {
+    id: 'web-play',
+    platformKey: 'web',
+    platformLabel: 'Web Play',
+    badge: 'INSTANT BROWSER',
+    title: '웹에서 바로 플레이 (설치 불필요)',
+    version: 'v1.3.1',
+    sizeText: '브라우저 즉시 실행',
+    summary:
+      '별도 설치 없이 브라우저에서 즉시 플레이하는 WebGL 버전입니다. IndexedDB + LocalStorage 이중 자동 영구 저장과 1클릭 .json 세이브 백업·복원을 완벽 지원합니다.',
+    image: './media/shot_title.jpg',
+    actionLabel: '▶ 웹에서 바로 플레이',
+    actionHref: './play/',
+    external: false,
+    requirement: 'Chrome · Edge · Safari · Firefox',
+  },
+  {
     id: 'windows-exe',
     platformKey: 'windows',
     platformLabel: 'Windows EXE',
@@ -134,11 +148,6 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     actionHref:
       'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
     downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
-    secondaryAction: {
-      label: '포터블 (.zip)',
-      href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
-      downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
-    },
     external: false,
     requirement: 'Windows 10 / 11 (x64)',
   },
@@ -244,7 +253,7 @@ export const PORTAL_RELEASES: PortalRelease[] = [
     version: 'v1.3.1',
     date: '2026. 12. 01.',
     isLatest: true,
-    platform: 'Windows .exe/.zip · macOS .dmg · Android .apk',
+    platform: '웹(WebGL) · Windows .exe · macOS .dmg · Android .apk',
     sizeText: 'EXE 301 MB / DMG 328 MB / APK 299 MB',
     downloads: [
       {
@@ -263,19 +272,13 @@ export const PORTAL_RELEASES: PortalRelease[] = [
         href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
         filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
       },
-      {
-        label: 'Windows ZIP',
-        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
-        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
-      },
     ],
     highlights: [
       '25장 대칭 정통 덱사(Deck-Out) 전투 규칙 도입: 아군·적군 모두 25장 덱으로 싸우며 사용한 카드만 폐기, 미사용 패는 유지된 채 보충 · 덱과 손패가 0장이 되면 덱사 승패 판정',
       '1턴 한정 무료 첫 패 셔플([R], 덱 소모 0장) · 상단 2줄 실시간 내 덱/적 덱 현황 HUD · 잔여 5장 이하 경고 펄스 & 마지막 손패 경고 배너 · 결과 보고서 [덱 소진 승부] 연출 추가',
-      '초반~중반 다수 전위(부관·쫄병) 체력 밸런스 보정으로 25장 전략 템포 최적화 (보스 체력 위압감 유지)',
-      '스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성 (CP9·T본·파시피스타·디스코 등 11종 전면 교체) + 원작 1부 고증 P0 수정',
-      '타이틀 화면 뉴스쿠(News Coo) 공지사항 · 버전별 업데이트 내역 게시판 & 새 버전 자동 알림 추가 (Windows .exe / macOS .dmg / Android .apk OS별 바로 받기 · 세이브 자동 유지)',
-      'Windows 원클릭 설치파일(.exe, 관리자 권한 불필요 · 설치 완료 후 바로 실행) 및 Android 64비트 ARM64(.apk, 노치 SafeArea · 2손가락 핀치 줌 · 터치 최적화) 정식 지원',
+      '스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성 (CP9·T본·파시피스타·디스코 등 11종 전면 교체) + 초반 전위 체력 밸런스 & 1부 고증 보완',
+      '타이틀 화면 뉴스쿠(News Coo) 공지사항 · 버전별 업데이트 내역 게시판 & 새 버전 자동 알림 추가 (OS별 바로 받기 · 세이브 자동 유지)',
+      '웹 브라우저 즉시 플레이(WebGL · IndexedDB/LocalStorage 3중 영구 저장 + .json 파일 백업/복원), Windows 원클릭 설치파일(.exe), Android ARM64(.apk, 핀치 줌·노치 SafeArea) 정식 지원',
     ],
   },
   {
@@ -314,7 +317,12 @@ export const PORTAL_FAQS: PortalFaq[] = [
   {
     question: 'Windows에서 SmartScreen("Windows의 PC 보호") 경고가 뜹니다.',
     answer:
-      '비상업 개인 팬게임이라 유료 코드 서명이 적용되지 않아 최초 실행 시 SmartScreen 창이 뜰 수 있습니다. 창 왼쪽의 <strong>추가 정보</strong> → <strong>실행</strong>을 누르면 정상 설치·실행됩니다. (설치파일 <code>Setup.exe</code>는 관리자 권한 없이 설치되며 완료 즉시 실행할 수 있습니다. 필요 시 포터블 <code>.zip</code> 버전도 동일하게 이용 가능합니다.)',
+      '비상업 개인 팬게임이라 유료 코드 서명이 적용되지 않아 최초 실행 시 SmartScreen 창이 뜰 수 있습니다. 창 왼쪽의 <strong>추가 정보</strong> → <strong>실행</strong>을 누르면 관리자 권한 없이 설치되며, 완료 즉시 게임을 바로 실행할 수 있습니다.',
+  },
+  {
+    question: '웹 플레이(WebGL)에서 저장한 기록은 브라우저를 닫아도 유지되나요?',
+    answer:
+      '네! 저장 즉시 <strong>LocalStorage + IndexedDB</strong>에 이중 영구 기록되므로 탭이나 브라우저를 닫았다 열어도 그대로 이어하기가 가능합니다. 또한 인게임 저장/불러오기 창이나 웹 상단 바에서 <strong>⬇ 백업(.json) / ⬆ 복원(.json)</strong>을 누르면 파일로 보관하거나 다른 PC로 옮길 수도 있습니다.',
   },
   {
     question: 'Android에서 .apk 설치는 어떻게 하나요? 세이브 파일도 유지되나요?',

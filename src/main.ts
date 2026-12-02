@@ -9,6 +9,7 @@ import {
 } from './data/portalData';
 import { mountFeedbackBoard } from './feedbackBoard';
 import { ICONS } from './icons';
+import { classifyDownloadEvent, initHumanPresenceTracker, trackHumanEvent } from './telemetry';
 import {
   initOwnerStatsFlag,
   isOwnerStatsEnabled,
@@ -55,6 +56,7 @@ function renderVideoPlayerHtml(video: PortalVideo): string {
 }
 
 function editionIcon(key: string): string {
+  if (key === 'web') return ICONS.globe(15);
   if (key === 'android') return ICONS.smartphone(15);
   if (key === 'windows' || key === 'macos') return ICONS.monitor(15);
   return ICONS.cube(15);
@@ -173,18 +175,18 @@ function mount(): void {
               <h1 class="hero-title">${PORTAL_META.heroHeadline}</h1>
               <p class="hero-copy">${PORTAL_META.heroDescription}</p>
               <div class="hero-cta-row">
-                <a class="btn-primary" href="${primaryDl.href}" download="${primaryDl.filename}">
+                <a class="btn-primary" href="${PORTAL_META.webPlayUrl}">
+                  ${ICONS.playSolid(14)}
+                  <span>웹에서 바로 플레이</span>
+                </a>
+                <a class="btn-secondary" href="${primaryDl.href}" download="${primaryDl.filename}">
                   ${ICONS.download(15)}
                   <span>${primaryDl.label}</span>
                 </a>
                 <button class="btn-secondary" id="open-hero-trailer" type="button">
                   ${ICONS.film(15)}
-                  <span>소개 영상 · 00:33</span>
+                  <span>소개 영상 · 00:32</span>
                 </button>
-                <a class="btn-secondary" href="#controls">
-                  ${ICONS.gamepad(16)}
-                  <span>7카드 · 5태그 가이드</span>
-                </a>
               </div>
             </div>
           </div>
@@ -202,9 +204,9 @@ function mount(): void {
                   </div>
                 </div>
               </div>
-              <a class="btn-primary" href="#downloads">
-                ${ICONS.download(16)}
-                <span>PC 설치 파일 받기</span>
+              <a class="btn-primary" href="${PORTAL_META.webPlayUrl}">
+                ${ICONS.playSolid(14)}
+                <span>웹에서 바로 플레이</span>
               </a>
             </div>
 
@@ -223,7 +225,7 @@ function mount(): void {
               </div>
               <div class="spec-cell">
                 <span class="spec-label">지원 플랫폼</span>
-                <span class="spec-value">macOS · Windows x64</span>
+                <span class="spec-value">웹(WebGL) · Win · macOS · Android</span>
               </div>
             </div>
           </div>
@@ -387,7 +389,8 @@ function mount(): void {
               <p class="section-desc">macOS와 Windows 64비트용 단독 설치 패키지를 바로 내려받을 수 있습니다.</p>
             </div>
             <div class="filter-pills" id="edition-filters" role="group" aria-label="플랫폼 필터">
-              <button class="filter-btn is-active" data-filter="all" type="button">전체 <span class="tabular">3</span></button>
+              <button class="filter-btn is-active" data-filter="all" type="button">전체 <span class="tabular">4</span></button>
+              <button class="filter-btn" data-filter="web" type="button">웹 플레이</button>
               <button class="filter-btn" data-filter="windows" type="button">Windows</button>
               <button class="filter-btn" data-filter="macos" type="button">macOS</button>
               <button class="filter-btn" data-filter="android" type="button">Android</button>
@@ -883,6 +886,19 @@ function mount(): void {
   if (initOwnerStatsFlag()) {
     showOwnerStats(false);
   }
+
+  // Real-human-only download click tracking (bots and owner browser auto-excluded)
+  initHumanPresenceTracker();
+  document.addEventListener('click', (ev) => {
+    if (!ev.isTrusted) return;
+    const target = ev.target instanceof Element ? ev.target.closest('a[href]') : null;
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    const dlEv = classifyDownloadEvent(href);
+    if (dlEv) {
+      trackHumanEvent(dlEv, PORTAL_META.latestVersion, 'portal', ev);
+    }
+  });
 }
 
 mount();

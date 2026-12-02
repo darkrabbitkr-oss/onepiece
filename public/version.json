@@ -14,14 +14,14 @@
   ],
   "notices": [
     {
-      "id": "2026-12-01-v131-exe-android",
+      "id": "2026-12-01-v131-web-exe-android",
       "tag": "공지",
       "date": "2026-12-01",
-      "title": "Windows 원클릭 설치파일(.exe) & Android(.apk) 정식 지원 개시!",
+      "title": "웹 브라우저 바로 플레이(/play/) · Windows 설치파일(.exe) · Android(.apk) 정식 오픈!",
       "lines": [
-        "Windows에서 압축을 풀 필요 없이 더블클릭으로 설치하고 바로 실행되는 Setup.exe 설치파일이 추가되었습니다.",
-        "Android 스마트폰·태블릿용 64비트 ARM64 APK도 정식 공개! 가로 화면 고정, 노치 SafeArea, 해도 2손가락 핀치 줌, 섬 터치 보정, 컷인·오프닝 터치 스킵을 지원합니다.",
-        "새 버전을 덮어 설치해도 기존 세이브 파일은 PC·스마트폰에 그대로 보존됩니다."
+        "설치 없이 브라우저에서 바로 즐기는 웹 플레이 버전(darkrabbitkr-oss.github.io/onepiece/play/)이 열렸습니다. IndexedDB + LocalStorage 이중 영구 저장과 .json 백업/복원을 지원합니다.",
+        "Windows 원클릭 설치파일(Setup.exe, 설치 직후 바로 실행)과 Android 64비트 ARM64 APK(핀치 줌·노치 SafeArea·터치 최적화)도 함께 공개되었습니다.",
+        "새 버전을 덮어 설치해도 기존 세이브 파일은 PC·스마트폰·브라우저에 그대로 보존됩니다."
       ]
     },
     {
