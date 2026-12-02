@@ -439,7 +439,7 @@ function mount(): void {
     <div class="modal-backdrop" id="trailer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-trailer-title">
       <div class="modal-panel">
         <div class="modal-bar">
-          <span class="modal-bar-title" id="modal-trailer-title">ONE PIECE : GRAND VOYAGE 공식 소개 영상 · 00:33</span>
+          <span class="modal-bar-title" id="modal-trailer-title">원피스 : 위대한 항해 v1.3.1 공식 소개 영상 · 00:32</span>
           <button class="modal-close" id="close-trailer-modal" type="button" aria-label="영상 닫기">${ICONS.close(18)}</button>
         </div>
         <div class="modal-video-wrap" id="modal-video-wrap"></div>

@@ -86,29 +86,29 @@ export const PORTAL_META = {
 export const PORTAL_VIDEOS: PortalVideo[] = [
   {
     id: 'trailer-1080p',
-    title: '공식 개발 트레일러 (16:9 풀HD)',
+    title: '원피스 : 위대한 항해 v1.3.1 공식 트레일러 (16:9 풀HD)',
     subtitle:
-      '순수 7카드 5태그 필살기 배틀 · 7일 주기 상점 & 거점 강습 · 알라바스타 컷인 · 샤본디 천룡인 펀치',
-    duration: '00:33',
+      '25장 대칭 정통 덱사 · 첫 패 무료 셔플 · 100% 원작 컬러 만화 초상화 · 1~4부 36아크 실플레이',
+    duration: '00:32',
     aspect: '16/9',
     tag: '대표 트레일러',
     localSrc: '',
-    youtubeId: 'mYITlp4nokw',
+    youtubeId: 'TkZAStkXMp8',
     poster: './media/poster_opening.jpg',
-    publishedAt: '2026. 11. 26.',
+    publishedAt: '2026. 12. 01.',
   },
   {
     id: 'trailer-shorts',
-    title: '유튜브 쇼츠 세로 프리뷰 (9:16)',
+    title: '원피스 : 위대한 항해 v1.3.1 세로 쇼츠 (9:16)',
     subtitle:
-      '모바일 세로 화면에 맞춘 순수 7카드 덱 콤보 & 원작 필살기 한글 컷인 하이라이트 #Shorts',
-    duration: '00:33',
+      '모바일 세로 화면에 맞춘 25장 정통 덱사 콤보 & 100% 원작 컬러 만화 한글 컷인 하이라이트 #Shorts',
+    duration: '00:32',
     aspect: '9/16',
     tag: '쇼츠 버전',
     localSrc: '',
-    youtubeId: 'sER3UK6aeAQ',
+    youtubeId: 'WQTvn9fKQOg',
     poster: './media/shot_battle_clash.jpg',
-    publishedAt: '2026. 11. 26.',
+    publishedAt: '2026. 12. 01.',
   },
 ];
 
