@@ -149,9 +149,9 @@ export const PORTAL_SYSTEMS: PortalSystemCard[] = [
 export const PORTAL_VIDEOS: PortalVideo[] = [
   {
     id: 'trailer-1080p',
-    title: '원피스 : 위대한 항해 v1.3.1 공식 트레일러 (16:9 풀HD)',
+    title: '원피스 : 위대한 항해 v1.4.0 공식 트레일러 (16:9 풀HD)',
     subtitle:
-      '25장 대칭 정통 덱사 · 첫 패 무료 셔플 · 100% 원작 컬러 만화 초상화 · 1~4부 36아크 실플레이',
+      '25장 대칭 정통 덱사 · 첫 패 무료 셔플 · 100% 원작 컬러 만화 초상화 · 전 캐릭터 147명 & Wave 5 정상결전 완결',
     duration: '00:32',
     aspect: '16/9',
     tag: '대표 트레일러',
@@ -161,13 +161,39 @@ export const PORTAL_VIDEOS: PortalVideo[] = [
     publishedAt: '2026. 12. 01.',
   },
   {
+    id: 'v140-shorts-rtk147',
+    title: "원피스 v1.4.0 쇼츠 ① — '츄'로도 루피를 팰 수 있다?! 삼국지 147명 자유 선택",
+    subtitle:
+      "삼국지 무장제 전 캐릭터 147명 자유 출항 · 나미 · 아론 일당 '츄' · 해군 3대장 · 사황 흰 수염 실플레이 #Shorts",
+    duration: '00:29',
+    aspect: '9/16',
+    tag: 'NEW · 삼국지 147명',
+    localSrc: '',
+    youtubeId: 'jjm3kjnNSEc',
+    poster: './media/poster_v140_rtk147.jpg',
+    publishedAt: '2026. 12. 02.',
+  },
+  {
+    id: 'v140-shorts-wave5',
+    title: '원피스 v1.4.0 쇼츠 ② — Wave 5 마린포드 정상결전 & 3D2Y 제1부 완결',
+    subtitle:
+      '100% 원작 컬러 만화 여인섬 → 임펠 다운 → 마린포드 아카이누·센고쿠·가프 총력 보스전 · 3D2Y 46아크 완결 #Shorts',
+    duration: '00:30',
+    aspect: '9/16',
+    tag: 'NEW · Wave 5 완결',
+    localSrc: '',
+    youtubeId: 'eFkalsH-Lco',
+    poster: './media/poster_v140_wave5.jpg',
+    publishedAt: '2026. 12. 02.',
+  },
+  {
     id: 'trailer-shorts',
-    title: '원피스 : 위대한 항해 v1.3.1 세로 쇼츠 (9:16)',
+    title: '원피스 : 위대한 항해 v1.4.0 세로 쇼츠 (9:16)',
     subtitle:
       '모바일 세로 화면에 맞춘 25장 정통 덱사 콤보 & 100% 원작 컬러 만화 한글 컷인 하이라이트 #Shorts',
     duration: '00:32',
     aspect: '9/16',
-    tag: '쇼츠 버전',
+    tag: '쇼츠 하이라이트',
     localSrc: '',
     youtubeId: 'WQTvn9fKQOg',
     poster: './media/shot_battle_clash.jpg',
