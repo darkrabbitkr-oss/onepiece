@@ -1,0 +1,14 @@
+{
+  "version": "1.3.1",
+  "buildTag": "1.3.1-f81eb601b9fb",
+  "etag": "\"f81eb601b9fb\"",
+  "totalBytes": 222102888,
+  "parts": [
+    "webgl.data.part00",
+    "webgl.data.part01",
+    "webgl.data.part02",
+    "webgl.data.part03",
+    "webgl.data.part04",
+    "webgl.data.part05"
+  ]
+}

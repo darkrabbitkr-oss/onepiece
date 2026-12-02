@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>원피스 : 위대한 항해 v1.3.1 — 웹 바로 플레이</title>
+    <link rel="icon" type="image/png" href="../media/icon.png" />
+    <style>
+      :root {
+        --bg: #080c14;
+        --bar: #160f0a;
+        --gold: #f0c96e;
+        --gold-dim: rgba(240, 201, 110, 0.38);
+        --crimson: #b8292f;
+        --ink: #f4ebd8;
+        --ink-dim: #b7a88a;
+        --ok: #78e8a8;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      }
+      .shell {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+      }
+      .topbar {
+        height: 44px;
+        flex: 0 0 44px;
+        background: var(--bar);
+        border-bottom: 1px solid var(--gold-dim);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        gap: 10px;
+        z-index: 30;
+      }
+      .bar-left, .bar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .bar-link, .bar-btn {
+        appearance: none;
+        border: 1px solid var(--gold-dim);
+        background: rgba(34, 24, 16, 0.92);
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .bar-link:hover, .bar-btn:hover {
+        background: rgba(66, 46, 26, 0.95);
+        border-color: var(--gold);
+      }
+      .bar-btn-green {
+        border-color: rgba(120, 232, 168, 0.45);
+        background: rgba(20, 52, 38, 0.9);
+        color: #c7f9db;
+      }
+      .bar-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--gold);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .save-pill {
+        font-size: 12px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(20, 48, 36, 0.85);
+        border: 1px solid rgba(120, 232, 168, 0.42);
+        color: var(--ok);
+        white-space: nowrap;
+      }
+      .stage-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        width: 100%;
+        height: calc(100% - 44px);
+        background: #070a12;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      #unity-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #070a12;
+      }
+      .splash {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          linear-gradient(180deg, rgba(7, 10, 18, 0.72), rgba(14, 10, 7, 0.88)),
+          url("../media/bg_grand_voyage_hero.jpg") center / cover no-repeat;
+        padding: 20px;
+      }
+      .splash.hidden { display: none; }
+      .splash-card {
+        width: min(560px, 94vw);
+        background: rgba(22, 15, 10, 0.94);
+        border: 2px solid var(--gold);
+        border-radius: 14px;
+        padding: 28px 26px 24px;
+        text-align: center;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      }
+      .splash-logo {
+        width: min(310px, 76%);
+        height: auto;
+        margin: 0 auto 10px;
+        display: block;
+      }
+      .splash-sub {
+        font-size: 14px;
+        color: var(--gold);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 14px;
+      }
+      .splash-desc {
+        font-size: 13.5px;
+        line-height: 1.62;
+        color: var(--ink-dim);
+        margin-bottom: 20px;
+      }
+      .start-btn {
+        appearance: none;
+        border: 2px solid #ffe49c;
+        background: linear-gradient(180deg, #b8842a 0%, #865715 100%);
+        color: #fff9e8;
+        font-size: 17px;
+        font-weight: 800;
+        padding: 13px 28px;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(184, 132, 42, 0.35);
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+      .start-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+      .start-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+      .progress-box {
+        margin-top: 18px;
+        display: none;
+      }
+      .progress-box.active { display: block; }
+      .progress-track {
+        width: 100%;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid var(--gold-dim);
+        overflow: hidden;
+      }
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #c98f2b, #ffd978);
+        transition: width 0.18s linear;
+      }
+      .progress-text {
+        margin-top: 8px;
+        font-size: 12.5px;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .save-note {
+        margin-top: 16px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        background: rgba(20, 48, 36, 0.72);
+        border: 1px solid rgba(120, 232, 168, 0.34);
+        color: #b8f6d2;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .err-box {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(110, 24, 24, 0.85);
+        border: 1px solid rgba(255, 130, 130, 0.5);
+        color: #ffd8d8;
+        font-size: 12.5px;
+        display: none;
+      }
+      .err-box.active { display: block; }
+      .toast-msg {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        background: rgba(22, 46, 36, 0.96);
+        border: 1px solid var(--ok);
+        color: #dffcea;
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .toast-msg.show { opacity: 1; }
+      @media (max-width: 720px) {
+        .bar-title { display: none; }
+        .save-pill { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="bar-left">
+          <a class="bar-link" href="../">← 공식 홈페이지</a>
+          <span class="bar-title">원피스 : 위대한 항해 v1.3.1 (Web Play)</span>
+        </div>
+        <div class="bar-right">
+          <span class="save-pill" id="save-pill">★ 브라우저 세이브 0/4</span>
+          <button class="bar-btn bar-btn-green" id="btn-export-saves" type="button" title="저장된 슬롯을 .json 파일로 다운로드">⬇ 세이브 백업</button>
+          <button class="bar-btn" id="btn-import-saves" type="button" title=".json 세이브 파일을 브라우저로 복원">⬆ 세이브 복원</button>
+          <button class="bar-btn" id="btn-fullscreen" type="button">⛶ 전체화면</button>
+        </div>
+      </header>
+
+      <main class="stage-wrap">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+        <div class="splash" id="splash">
+          <div class="splash-card">
+            <img class="splash-logo" src="../media/logo_onepiece_gv.png" alt="ONE PIECE : GRAND VOYAGE" />
+            <div class="splash-sub">원피스 : 위대한 항해 v1.3.1 · 웹 브라우저 즉시 실행</div>
+            <p class="splash-desc">
+              별도 설치 없이 브라우저에서 바로 플레이합니다.<br />
+              첫 실행 시 게임 데이터(약 222 MB)를 불러오며, 이후 브라우저에 자동 캐시되어 빠르게 실행됩니다.
+            </p>
+            <button class="start-btn" id="btn-start-play" type="button">▶ 지금 바로 항해 시작 (웹 플레이)</button>
+
+            <div class="progress-box" id="progress-box">
+              <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+              <div class="progress-text" id="progress-text">항해 데이터 준비 중...</div>
+            </div>
+
+            <div class="err-box" id="err-box"></div>
+
+            <div class="save-note">
+              ★ <b>3중 세이브 보호</b>: 저장 즉시 <b>LocalStorage + IndexedDB</b>에 영구 기록되어 탭을 닫아도 유지되며,<br />
+              상단 <b>[⬇ 세이브 백업 / ⬆ 세이브 복원]</b>으로 .json 파일 백업 및 다른 PC 이동도 가능합니다.
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-msg" id="toast-msg"></div>
+
+    <script>
+      (function () {
+        const GAME_VERSION = '1.3.1';
+        const TELEMETRY_URL = 'https://script.google.com/macros/s/AKfycbziyN7YxZ6kXw0agxBthZmgL2B3jNIw3G7t-53g3BN75_zsDv1lasvPKf90OJ-13h7N_g/exec';
+        const OWNER_FLAG_KEY = 'dr-owner-stats';
+        const ANON_UID_KEY = 'opgv_anon_uid_v1';
+        const IDB_NAME = 'opgv_saves_idb_v1';
+        const IDB_STORE = 'slots';
+        const BOT_RE = /bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selenium|curl|wget|python|go-http|facebookexternalhit|discordbot|slackbot|lighthouse|gtmetrix/i;
+
+        window.__opgvSaveCache = {};
+        window.__opgvUserClickedStart = false;
+        window.__opgvWebPlaySent = false;
+        window.__opgvUnityInstance = null;
+
+        let idbPromise = null;
+        let toastTimer = null;
+
+        function showToast(msg) {
+          const el = document.getElementById('toast-msg');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        function openSaveDb() {
+          if (idbPromise) return idbPromise;
+          idbPromise = new Promise((resolve) => {
+            if (!window.indexedDB) { resolve(null); return; }
+            try {
+              const req = window.indexedDB.open(IDB_NAME, 1);
+              req.onupgradeneeded = (ev) => {
+                const db = ev.target.result;
+                if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+              };
+              req.onsuccess = (ev) => resolve(ev.target.result);
+              req.onerror = () => resolve(null);
+            } catch {
+              resolve(null);
+            }
+          });
+          return idbPromise;
+        }
+
+        window.__opgvIdbPut = function (slot, json, meta, ts) {
+          openSaveDb().then((db) => {
+            if (!db) return;
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).put({ json, meta, ts: String(ts || Date.now()) }, 'slot_' + slot);
+            } catch {}
+          });
+        };
+
+        async function hydrateSavesBeforeBoot() {
+          // 1) Read localStorage first
+          for (let s = 1; s <= 4; s++) {
+            try {
+              const json = window.localStorage.getItem('opgv_save_v1_json_' + s);
+              if (json && json.length > 2) {
+                window.__opgvSaveCache[s] = {
+                  json,
+                  meta: window.localStorage.getItem('opgv_save_v1_meta_' + s) || '',
+                  ts: window.localStorage.getItem('opgv_save_v1_ts_' + s) || '0',
+                };
+              }
+            } catch {}
+          }
+          // 2) Reconcile with IndexedDB (handles large saves & browser persistence)
+          const db = await openSaveDb();
+          if (db) {
+            await new Promise((resolve) => {
+              try {
+                const tx = db.transaction(IDB_STORE, 'readonly');
+                const store = tx.objectStore(IDB_STORE);
+                let pending = 4;
+                for (let s = 1; s <= 4; s++) {
+                  const req = store.get('slot_' + s);
+                  req.onsuccess = () => {
+                    const rec = req.result;
+                    if (rec && rec.json && rec.json.length > 2) {
+                      const cur = window.__opgvSaveCache[s];
+                      const recTs = Number(rec.ts || 0);
+                      const curTs = cur ? Number(cur.ts || 0) : -1;
+                      if (!cur || recTs >= curTs) {
+                        window.__opgvSaveCache[s] = {
+                          json: rec.json,
+                          meta: rec.meta || '',
+                          ts: String(rec.ts || Date.now()),
+                        };
+                        try {
+                          window.localStorage.setItem('opgv_save_v1_json_' + s, rec.json);
+                          window.localStorage.setItem('opgv_save_v1_meta_' + s, rec.meta || '');
+                          window.localStorage.setItem('opgv_save_v1_ts_' + s, String(rec.ts || Date.now()));
+                        } catch {}
+                      }
+                    }
+                    if (--pending === 0) resolve();
+                  };
+                  req.onerror = () => { if (--pending === 0) resolve(); };
+                }
+              } catch {
+                resolve();
+              }
+            });
+          }
+          updateSavePill();
+        }
+
+        function countSavedSlots() {
+          let n = 0;
+          for (let s = 1; s <= 4; s++) {
+            const c = window.__opgvSaveCache[s];
+            if (c && c.json && c.json.length > 2) n++;
+          }
+          return n;
+        }
+
+        function updateSavePill() {
+          const pill = document.getElementById('save-pill');
+          if (!pill) return;
+          const n = countSavedSlots();
+          pill.textContent = n > 0 ? `★ 브라우저 세이브 ${n}/4 보관 중` : '★ 브라우저 세이브 0/4';
+        }
+        window.__opgvOnSavesChanged = updateSavePill;
+
+        // Topbar 1-click Export / Import (.json)
+        document.getElementById('btn-export-saves')?.addEventListener('click', () => {
+          let bestSlot = 0;
+          let bestTs = -1;
+          for (let s = 1; s <= 4; s++) {
+            const c = window.__opgvSaveCache[s];
+            if (c && c.json && c.json.length > 2) {
+              const t = Number(c.ts || 0);
+              if (t >= bestTs) { bestTs = t; bestSlot = s; }
+            }
+          }
+          if (!bestSlot) {
+            showToast('백업할 저장 슬롯이 아직 없습니다. 게임 내에서 먼저 저장해 주세요.');
+            return;
+          }
+          const rec = window.__opgvSaveCache[bestSlot];
+          const blob = new Blob([rec.json], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `onepiece_grand_voyage_slot0${bestSlot}.json`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+          showToast(`슬롯 0${bestSlot} 세이브 파일(.json)을 백업했습니다!`);
+        });
+
+        document.getElementById('btn-import-saves')?.addEventListener('click', () => {
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = '.json,application/json';
+          input.onchange = () => {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const raw = String(reader.result || '');
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object' || !parsed.scenarioId) {
+                  showToast('올바른 원피스 : 위대한 항해 세이브(.json) 파일이 아닙니다.');
+                  return;
+                }
+                const targetSlot = 1;
+                const ts = String(Date.now());
+                const meta = `복원된 항해 기록 (.json)\n${new Date().toLocaleString('ko-KR')}`;
+                window.__opgvSaveCache[targetSlot] = { json: raw, meta, ts };
+                try {
+                  window.localStorage.setItem('opgv_save_v1_json_' + targetSlot, raw);
+                  window.localStorage.setItem('opgv_save_v1_meta_' + targetSlot, meta);
+                  window.localStorage.setItem('opgv_save_v1_ts_' + targetSlot, ts);
+                } catch {}
+                window.__opgvIdbPut(targetSlot, raw, meta, ts);
+                updateSavePill();
+                if (window.__opgvUnityInstance && window.__opgvUnityInstance.SendMessage) {
+                  try {
+                    window.__opgvUnityInstance.SendMessage('SafeAreaHost', 'OnWebSaveFileImported', `${targetSlot}\n${raw}`);
+                  } catch {}
+                }
+                showToast('슬롯 01에 세이브를 복원했습니다! 게임 내 [불러오기]에서 바로 이어할 수 있습니다.');
+              } catch {
+                showToast('세이브 파일을 읽지 못했습니다 (JSON 형식 오류).');
+              }
+            };
+            reader.readAsText(file, 'utf-8');
+          };
+          input.click();
+        });
+
+        document.getElementById('btn-fullscreen')?.addEventListener('click', () => {
+          const stage = document.querySelector('.stage-wrap');
+          if (!document.fullscreenElement) {
+            (stage || document.documentElement).requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        });
+
+        // Real-human-only telemetry (fires ONLY after trusted Start click + Unity TitleScreen ready!)
+        function isLikelyBot() {
+          if (navigator.webdriver === true) return true;
+          const ua = navigator.userAgent || '';
+          if (!ua || BOT_RE.test(ua)) return true;
+          if (!navigator.languages || navigator.languages.length === 0) return true;
+          if (screen.width < 200 || screen.height < 200) return true;
+          return false;
+        }
+        function isOwnerBrowser() {
+          try { return window.localStorage.getItem(OWNER_FLAG_KEY) === '1'; } catch { return false; }
+        }
+        function getAnonUid() {
+          try {
+            let uid = window.localStorage.getItem(ANON_UID_KEY) || '';
+            if (!/^[a-zA-Z0-9_-]{10,64}$/.test(uid)) {
+              const r = (crypto && crypto.randomUUID)
+                ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
+                : (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 16);
+              uid = 'w_' + r;
+              window.localStorage.setItem(ANON_UID_KEY, uid);
+            }
+            return uid;
+          } catch {
+            return 'w_' + Math.random().toString(36).slice(2, 14);
+          }
+        }
+        function computeHp(uid, ev) {
+          const s = `OPGV_HUMAN_V1:${uid}:${ev}`;
+          let h = 2166136261;
+          for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 16777619) >>> 0;
+          }
+          return h.toString(16).padStart(8, '0');
+        }
+
+        window.__opgvNotifyGameReady = function (ver) {
+          if (window.__opgvWebPlaySent) return;
+          if (!window.__opgvUserClickedStart) return;
+          if (isLikelyBot() || isOwnerBrowser()) return;
+          window.__opgvWebPlaySent = true;
+          const uid = getAnonUid();
+          const ev = 'web_play';
+          const payload = JSON.stringify({
+            ev,
+            uid,
+            ver: String(ver || GAME_VERSION).replace(/^v/i, ''),
+            src: 'web',
+            hp: computeHp(uid, ev),
+          });
+          try {
+            fetch(TELEMETRY_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              keepalive: true,
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: payload,
+            });
+          } catch {}
+        };
+
+        // Chunked fetch interceptor for >100MB Unity .data.unityweb on GitHub Pages
+        function installChunkedDataInterceptor(manifest, onChunkProgress) {
+          const origFetch = window.fetch.bind(window);
+          const targetSuffix = 'webgl.data.unityweb';
+          window.fetch = function (input, init) {
+            const reqUrl = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+            if (reqUrl.indexOf(targetSuffix) === -1) {
+              return origFetch(input, init);
+            }
+            return (async () => {
+              const total = manifest.totalBytes;
+              let loaded = 0;
+              const parts = manifest.parts;
+              const stream = new ReadableStream({
+                async start(controller) {
+                  try {
+                    for (let i = 0; i < parts.length; i++) {
+                      const partResp = await origFetch('Build/' + parts[i], { cache: 'force-cache' });
+                      if (!partResp.ok) throw new Error(`Chunk ${parts[i]} HTTP ${partResp.status}`);
+                      const reader = partResp.body.getReader();
+                      while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        loaded += value.byteLength;
+                        onChunkProgress(loaded, total);
+                        controller.enqueue(value);
+                      }
+                    }
+                    controller.close();
+                  } catch (err) {
+                    controller.error(err);
+                  }
+                },
+              });
+              return new Response(stream, {
+                status: 200,
+                headers: {
+                  'Content-Type': 'application/octet-stream',
+                  'Content-Length': String(total),
+                  'ETag': manifest.etag || '"v131"',
+                },
+              });
+            })();
+          };
+        }
+
+        function setProgress(pct, label) {
+          const fill = document.getElementById('progress-fill');
+          const text = document.getElementById('progress-text');
+          if (fill) fill.style.width = `${Math.max(0, Math.min(100, pct)).toFixed(1)}%`;
+          if (text) text.textContent = label;
+        }
+
+        function showError(msg) {
+          const err = document.getElementById('err-box');
+          if (err) {
+            err.textContent = msg;
+            err.classList.add('active');
+          }
+          const btn = document.getElementById('btn-start-play');
+          if (btn) btn.disabled = false;
+        }
+
+        const hydratePromise = hydrateSavesBeforeBoot();
+
+        document.getElementById('btn-start-play')?.addEventListener('click', async (ev) => {
+          if (ev.isTrusted) window.__opgvUserClickedStart = true;
+          const btn = document.getElementById('btn-start-play');
+          const pbox = document.getElementById('progress-box');
+          const err = document.getElementById('err-box');
+          if (btn) btn.disabled = true;
+          if (err) err.classList.remove('active');
+          if (pbox) pbox.classList.add('active');
+          setProgress(2, '브라우저 세이브 동기화 중...');
+
+          try {
+            await hydratePromise;
+
+            // Load chunk manifest if data file was split for GitHub Pages (<40MB parts)
+            let manifest = null;
+            try {
+              const mResp = await fetch('Build/chunks.json?v=' + GAME_VERSION, { cache: 'no-store' });
+              if (mResp.ok) manifest = await mResp.json();
+            } catch {}
+
+            let chunkRatio = 0;
+            if (manifest && Array.isArray(manifest.parts) && manifest.parts.length > 0) {
+              installChunkedDataInterceptor(manifest, (loaded, total) => {
+                chunkRatio = Math.min(1, loaded / Math.max(1, total));
+                const mbDone = (loaded / (1024 * 1024)).toFixed(1);
+                const mbAll = (total / (1024 * 1024)).toFixed(1);
+                setProgress(5 + chunkRatio * 75, `항해 데이터 불러오는 중... ${mbDone} MB / ${mbAll} MB (${Math.round(chunkRatio * 100)}%)`);
+              });
+            }
+
+            // Load Unity loader script
+            await new Promise((resolve, reject) => {
+              const s = document.createElement('script');
+              s.src = 'Build/webgl.loader.js?v=' + GAME_VERSION;
+              s.onload = resolve;
+              s.onerror = () => reject(new Error('Unity 웹 로더(webgl.loader.js)를 불러오지 못했습니다.'));
+              document.body.appendChild(s);
+            });
+
+            const canvas = document.getElementById('unity-canvas');
+            const buildTag = manifest && manifest.buildTag ? manifest.buildTag : GAME_VERSION;
+            const instance = await window.createUnityInstance(
+              canvas,
+              {
+                dataUrl: `Build/webgl.data.unityweb?v=${buildTag}`,
+                frameworkUrl: `Build/webgl.framework.js.unityweb?v=${buildTag}`,
+                codeUrl: `Build/webgl.wasm.unityweb?v=${buildTag}`,
+                streamingAssetsUrl: 'StreamingAssets',
+                companyName: 'Darkrabbit',
+                productName: 'ONE PIECE GRAND VOYAGE',
+                productVersion: GAME_VERSION,
+                cacheControl: function (url) {
+                  return url.indexOf('.unityweb') !== -1 ? 'immutable' : 'no-store';
+                },
+              },
+              (progress) => {
+                if (chunkRatio > 0 && progress < 0.9) {
+                  setProgress(5 + Math.max(chunkRatio * 75, progress * 80), `게임 리소스 압축 해제 및 초기화 중... ${Math.round(progress * 100)}%`);
+                } else {
+                  setProgress(10 + progress * 90, progress >= 0.9 ? '엔진 기동 중... 잠시만 기다려 주세요!' : `항해 데이터 불러오는 중... ${Math.round(progress * 100)}%`);
+                }
+              },
+            );
+            window.__opgvUnityInstance = instance;
+            document.getElementById('splash')?.classList.add('hidden');
+            updateSavePill();
+          } catch (e) {
+            showError('웹 실행 오류: ' + (e instanceof Error ? e.message : String(e)));
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "version": "1.3.1",
+  "releasedAt": "2026-12-01",
+  "downloadUrl": "https://darkrabbitkr-oss.github.io/onepiece/#downloads",
+  "macUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg",
+  "winUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe",
+  "androidUrl": "https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk",
+  "summary": "25장 정통 덱사 · 컬러 만화 초상화 100% · 뉴스쿠 공지 게시판 · Windows 설치파일(.exe) & Android(.apk) 지원",
+  "notes": [
+    "아군·적군 대칭 25장 정통 덱사(Deck-Out) 전투 규칙 & 1턴 무료 첫 패 셔플([R])",
+    "스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성",
+    "타이틀 화면 뉴스쿠(News Coo) 공지사항 · 버전별 업데이트 내역 게시판 & 새 버전 알림 추가",
+    "Windows 원클릭 설치파일(.exe, 설치 후 바로 실행) 및 Android ARM64(.apk, 핀치 줌·노치 SafeArea·터치 최적화) 정식 지원"
+  ],
+  "notices": [
+    {
+      "id": "2026-12-01-v131-web-exe-android",
+      "tag": "공지",
+      "date": "2026-12-01",
+      "title": "웹 브라우저 바로 플레이(/play/) · Windows 설치파일(.exe) · Android(.apk) 정식 오픈!",
+      "lines": [
+        "설치 없이 브라우저에서 바로 즐기는 웹 플레이 버전(darkrabbitkr-oss.github.io/onepiece/play/)이 열렸습니다. IndexedDB + LocalStorage 이중 영구 저장과 .json 백업/복원을 지원합니다.",
+        "Windows 원클릭 설치파일(Setup.exe, 설치 직후 바로 실행)과 Android 64비트 ARM64 APK(핀치 줌·노치 SafeArea·터치 최적화)도 함께 공개되었습니다.",
+        "새 버전을 덮어 설치해도 기존 세이브 파일은 PC·스마트폰·브라우저에 그대로 보존됩니다."
+      ]
+    },
+    {
+      "id": "2026-12-01-deckout-tips",
+      "tag": "안내",
+      "date": "2026-12-01",
+      "title": "v1.3.1 25장 대칭 정통 덱사 전투 핵심 팁",
+      "lines": [
+        "1턴 한정 [R] 키(모바일: 교환 버튼)로 선택하지 않은 첫 패를 기력 0 · 덱 소모 0장으로 무료 셔플할 수 있습니다.",
+        "사용한 카드만 폐기되고 안 쓴 카드는 손패에 유지되므로, 5태그 필살기 콤보 각을 아껴두는 운영이 유리합니다.",
+        "적군 역시 동일한 25장 덱으로 싸우며, 상대 덱과 손패를 모두 소진시키면 덱사 승리를 거둘 수 있습니다."
+      ]
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.3.1",
+      "date": "2026-12-01",
+      "title": "25장 정통 덱사 · 컬러 만화 초상화 100% · 뉴스쿠 게시판 · Win .exe & Android .apk",
+      "notes": [
+        "아군·적군 대칭 25장 정통 덱사(Deck-Out) 전투 규칙 & 1턴 무료 첫 패 셔플([R]) 도입",
+        "2줄 실시간 덱 현황 HUD · 잔여 5장 이하 경고 펄스 · 마지막 손패 경고 & 덱사 전용 연출 추가",
+        "초반~중반 다수 전위(부관·쫄병) 체력 밸런스 보정으로 25장 전략 템포 최적화 (보스 위압감 유지)",
+        "스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성 + 원작 1부 고증 보완",
+        "타이틀 화면 뉴스쿠(News Coo) 공지사항 · 버전별 업데이트 내역 게시판 & 새 버전 자동 알림 탑재",
+        "Windows 원클릭 설치파일(.exe) 및 Android ARM64(.apk, SafeArea·핀치 줌·터치 UI 최적화) 정식 출시"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-11-26",
+      "title": "순수 7카드 덱 · 7일 주기 한정 상점 · 적대 요새 강습",
+      "notes": [
+        "순수 7카드(약·강·특·광역·방어 + 고기·술) 자유 비율 덱 & 전 캐릭터 5태그 필살기 커맨드 완성",
+        "대항해시대풍 7일 주기 항구별 랜덤 한정 보급·선술집 카드 상점 도입",
+        "진영별 적대 거점(해군 지부 / 사황 해적 요새) 강습 시스템 및 7일 개방 보상 추가",
+        "1~4부(이스트 블루~샤본디 제도) 전 36개 아크 원작 만화책 고증 전면 개편"
+      ]
+    }
+  ]
+}
