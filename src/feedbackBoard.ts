@@ -4,7 +4,7 @@ const BOARD_REPO = 'darkrabbitkr-oss/onepiece';
 const ISSUES_API_URL = `https://api.github.com/repos/${BOARD_REPO}/issues?state=all&per_page=30`;
 const ISSUES_NEW_URL = `https://github.com/${BOARD_REPO}/issues/new`;
 const ISSUES_LIST_URL = `https://github.com/${BOARD_REPO}/issues`;
-const YOUTUBE_COMMENT_URL = 'https://youtu.be/TkZAStkXMp8';
+const YOUTUBE_COMMENT_URL = 'https://youtu.be/0zSejeD7FTE';
 const CACHE_KEY = 'dr-opgv-board-cache-v1';
 const CACHE_TTL_MS = 60_000;
 

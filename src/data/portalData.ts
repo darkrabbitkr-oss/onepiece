@@ -151,14 +151,14 @@ export const PORTAL_VIDEOS: PortalVideo[] = [
     id: 'trailer-1080p',
     title: '원피스 : 위대한 항해 v1.4.0 공식 트레일러 (16:9 풀HD)',
     subtitle:
-      '25장 대칭 정통 덱사 · 첫 패 무료 셔플 · 100% 원작 컬러 만화 초상화 · 전 캐릭터 147명 & Wave 5 정상결전 완결',
+      '삼국지식 전 캐릭터 147명 · 25장 대칭 정통 덱사 · 100% 원작 컬러 만화 필살기 컷인 · Wave 5 마린포드 정상결전 완결',
     duration: '00:32',
     aspect: '16/9',
     tag: '대표 트레일러',
     localSrc: '',
-    youtubeId: 'TkZAStkXMp8',
+    youtubeId: '0zSejeD7FTE',
     poster: './media/poster_opening.jpg',
-    publishedAt: '2026. 12. 01.',
+    publishedAt: '2026. 12. 02.',
   },
   {
     id: 'v140-shorts-rtk147',
@@ -185,19 +185,6 @@ export const PORTAL_VIDEOS: PortalVideo[] = [
     youtubeId: 'eFkalsH-Lco',
     poster: './media/poster_v140_wave5.jpg',
     publishedAt: '2026. 12. 02.',
-  },
-  {
-    id: 'trailer-shorts',
-    title: '원피스 : 위대한 항해 v1.4.0 세로 쇼츠 (9:16)',
-    subtitle:
-      '모바일 세로 화면에 맞춘 25장 정통 덱사 콤보 & 100% 원작 컬러 만화 한글 컷인 하이라이트 #Shorts',
-    duration: '00:32',
-    aspect: '9/16',
-    tag: '쇼츠 하이라이트',
-    localSrc: '',
-    youtubeId: 'WQTvn9fKQOg',
-    poster: './media/shot_battle_clash.jpg',
-    publishedAt: '2026. 12. 01.',
   },
 ];
 
