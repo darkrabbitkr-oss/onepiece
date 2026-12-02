@@ -20,7 +20,7 @@ export interface PortalActionLink {
 
 export interface PortalEdition {
   id: string;
-  platformKey: 'windows' | 'macos';
+  platformKey: 'windows' | 'macos' | 'android';
   platformLabel: string;
   badge: string;
   title: string;
@@ -75,9 +75,15 @@ export const PORTAL_META = {
   dmgDirectUrl:
     'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
   dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
+  winExeUrl:
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
+  winExeFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
   winZipUrl:
     'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
   winZipFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
+  androidApkUrl:
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
+  androidApkFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
   gatekeeperCmd: 'xattr -cr "/Applications/ONE PIECE GRAND VOYAGE.app"',
   legalNotice:
     '비영리·비상업 개인 팬메이드 프로젝트 · ONE PIECE © Eiichiro Oda / Shueisha · Toei Animation',
@@ -114,6 +120,29 @@ export const PORTAL_VIDEOS: PortalVideo[] = [
 
 export const PORTAL_EDITIONS: PortalEdition[] = [
   {
+    id: 'windows-exe',
+    platformKey: 'windows',
+    platformLabel: 'Windows EXE',
+    badge: 'WINDOWS 64-BIT',
+    title: 'Windows 원클릭 설치파일 (.exe)',
+    version: 'v1.3.1',
+    sizeText: '301 MB',
+    summary:
+      '압축을 풀 필요 없이 실행해 바로 설치·플레이할 수 있는 Windows x64 공식 설치파일입니다. 바탕화면 바로가기 자동 생성 및 세이브 자동 유지.',
+    image: './media/shot_battle_clash.jpg',
+    actionLabel: '설치파일 (.exe) 받기',
+    actionHref:
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
+    secondaryAction: {
+      label: '포터블 (.zip)',
+      href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
+      downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
+    },
+    external: false,
+    requirement: 'Windows 10 / 11 (x64)',
+  },
+  {
     id: 'macos-dmg',
     platformKey: 'macos',
     platformLabel: 'macOS DMG',
@@ -132,22 +161,22 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     requirement: 'macOS 12+ (Apple Silicon / Intel)',
   },
   {
-    id: 'windows-zip',
-    platformKey: 'windows',
-    platformLabel: 'Windows ZIP',
-    badge: 'WINDOWS 64-BIT',
-    title: 'Windows 포터블 실행 압축 (.zip)',
+    id: 'android-apk',
+    platformKey: 'android',
+    platformLabel: 'Android APK',
+    badge: 'ANDROID ARM64',
+    title: 'Android 설치파일 (.apk)',
     version: 'v1.3.1',
-    sizeText: '305 MB',
+    sizeText: '299 MB',
     summary:
-      '압축을 푼 뒤 OnePieceGrandVoyage.exe를 바로 실행할 수 있는 Windows x64 전체 데이터 포함 빌드입니다.',
-    image: './media/shot_battle_clash.jpg',
-    actionLabel: 'Windows ZIP 받기',
+      '스마트폰·태블릿용 64비트 ARM64 IL2CPP 네이티브 빌드입니다. 가로 화면 고정, 노치 SafeArea, 해도 2손가락 핀치 줌, 섬 터치 보정 및 터치 스킵을 지원합니다.',
+    image: './media/shot_sea_voyage.jpg',
+    actionLabel: 'Android APK 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Windows-x64.zip',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
     external: false,
-    requirement: 'Windows 10 / 11 (x64)',
+    requirement: 'Android 8.0+ (ARM64)',
   },
 ];
 
@@ -215,14 +244,24 @@ export const PORTAL_RELEASES: PortalRelease[] = [
     version: 'v1.3.1',
     date: '2026. 12. 01.',
     isLatest: true,
-    platform: 'macOS .dmg · Windows x64 .zip',
-    sizeText: 'DMG 328 MB / ZIP 305 MB',
+    platform: 'Windows .exe/.zip · macOS .dmg · Android .apk',
+    sizeText: 'EXE 301 MB / DMG 328 MB / APK 299 MB',
     downloads: [
+      {
+        label: 'Windows EXE',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Setup.exe',
+        primary: true,
+      },
       {
         label: 'macOS DMG',
         href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
         filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-macOS.dmg',
-        primary: true,
+      },
+      {
+        label: 'Android APK',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.3.1/ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk',
       },
       {
         label: 'Windows ZIP',
@@ -235,7 +274,8 @@ export const PORTAL_RELEASES: PortalRelease[] = [
       '1턴 한정 무료 첫 패 셔플([R], 덱 소모 0장) · 상단 2줄 실시간 내 덱/적 덱 현황 HUD · 잔여 5장 이하 경고 펄스 & 마지막 손패 경고 배너 · 결과 보고서 [덱 소진 승부] 연출 추가',
       '초반~중반 다수 전위(부관·쫄병) 체력 밸런스 보정으로 25장 전략 템포 최적화 (보스 체력 위압감 유지)',
       '스토리 보스 33종 & 전위 60종 100% 원작 디지털 컬러 만화 PC-98 초상화 완성 (CP9·T본·파시피스타·디스코 등 11종 전면 교체) + 원작 1부 고증 P0 수정',
-      '타이틀 화면 뉴스쿠(News Coo) 공지사항 · 버전별 업데이트 내역 게시판 & 새 버전 자동 알림 추가: 언제든 공지와 패치 노트를 열람하고 새 버전 출시 시 OS별 바로 받기 링크로 안내받을 수 있습니다 (세이브 자동 유지)',
+      '타이틀 화면 뉴스쿠(News Coo) 공지사항 · 버전별 업데이트 내역 게시판 & 새 버전 자동 알림 추가 (Windows .exe / macOS .dmg / Android .apk OS별 바로 받기 · 세이브 자동 유지)',
+      'Windows 원클릭 설치파일(.exe, 관리자 권한 불필요 · 설치 완료 후 바로 실행) 및 Android 64비트 ARM64(.apk, 노치 SafeArea · 2손가락 핀치 줌 · 터치 최적화) 정식 지원',
     ],
   },
   {
@@ -274,7 +314,12 @@ export const PORTAL_FAQS: PortalFaq[] = [
   {
     question: 'Windows에서 SmartScreen("Windows의 PC 보호") 경고가 뜹니다.',
     answer:
-      '압축을 모두 푼 폴더 안에서 <code>OnePieceGrandVoyage.exe</code>를 실행한 뒤, 창 왼쪽의 <strong>추가 정보</strong> → <strong>실행</strong> 버튼을 누르시면 정상 실행됩니다.',
+      '비상업 개인 팬게임이라 유료 코드 서명이 적용되지 않아 최초 실행 시 SmartScreen 창이 뜰 수 있습니다. 창 왼쪽의 <strong>추가 정보</strong> → <strong>실행</strong>을 누르면 정상 설치·실행됩니다. (설치파일 <code>Setup.exe</code>는 관리자 권한 없이 설치되며 완료 즉시 실행할 수 있습니다. 필요 시 포터블 <code>.zip</code> 버전도 동일하게 이용 가능합니다.)',
+  },
+  {
+    question: 'Android에서 .apk 설치는 어떻게 하나요? 세이브 파일도 유지되나요?',
+    answer:
+      '다운로드한 <code>ONE-PIECE-GRAND-VOYAGE-v1.3.1-Android.apk</code>를 누른 뒤, 브라우저의 <strong>출처를 알 수 없는 앱 설치 허용</strong>을 켜고 설치하면 됩니다. 가로 화면·노치 SafeArea·2손가락 핀치 줌·터치 조작을 지원하며, 향후 새 버전 <code>.apk</code>를 덮어 설치해도 기존 세이브 파일이 그대로 유지됩니다.',
   },
   {
     question: '덱은 어떻게 짜고, 25장 덱사와 필살기는 어떻게 작동하나요?',

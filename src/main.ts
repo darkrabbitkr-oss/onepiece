@@ -55,17 +55,25 @@ function renderVideoPlayerHtml(video: PortalVideo): string {
 }
 
 function editionIcon(key: string): string {
+  if (key === 'android') return ICONS.smartphone(15);
   if (key === 'windows' || key === 'macos') return ICONS.monitor(15);
   return ICONS.cube(15);
 }
 
 function detectPrimaryDownload(): { label: string; href: string; filename: string } {
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+  if (/Android/i.test(ua)) {
+    return {
+      label: 'Android APK 받기',
+      href: PORTAL_META.androidApkUrl,
+      filename: PORTAL_META.androidApkFilename,
+    };
+  }
   if (/Windows|Win64|WOW64/i.test(ua)) {
     return {
-      label: 'Windows ZIP 받기',
-      href: PORTAL_META.winZipUrl,
-      filename: PORTAL_META.winZipFilename,
+      label: 'Windows 설치파일 (.exe) 받기',
+      href: PORTAL_META.winExeUrl,
+      filename: PORTAL_META.winExeFilename,
     };
   }
   return {
@@ -379,9 +387,10 @@ function mount(): void {
               <p class="section-desc">macOS와 Windows 64비트용 단독 설치 패키지를 바로 내려받을 수 있습니다.</p>
             </div>
             <div class="filter-pills" id="edition-filters" role="group" aria-label="플랫폼 필터">
-              <button class="filter-btn is-active" data-filter="all" type="button">전체 <span class="tabular">2</span></button>
-              <button class="filter-btn" data-filter="macos" type="button">macOS</button>
+              <button class="filter-btn is-active" data-filter="all" type="button">전체 <span class="tabular">3</span></button>
               <button class="filter-btn" data-filter="windows" type="button">Windows</button>
+              <button class="filter-btn" data-filter="macos" type="button">macOS</button>
+              <button class="filter-btn" data-filter="android" type="button">Android</button>
             </div>
           </div>
 
