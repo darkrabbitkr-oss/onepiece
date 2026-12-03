@@ -92,7 +92,7 @@ export const PORTAL_META = {
   androidApkFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.4.0-Android.apk',
   gatekeeperCmd: 'xattr -cr "/Applications/ONE PIECE GRAND VOYAGE.app"',
   legalNotice:
-    '비영리·비상업 개인 팬메이드 프로젝트 · ONE PIECE © Eiichiro Oda / Shueisha · Toei Animation',
+    '© Eiichiro Oda / SHUEISHA, Fuji TV, Toei Animation',
 };
 
 export const PORTAL_SYSTEMS: PortalSystemCard[] = [
