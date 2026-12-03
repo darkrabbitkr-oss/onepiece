@@ -212,7 +212,7 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     badge: 'WINDOWS 64-BIT',
     title: 'Windows 원클릭 설치파일 (.exe)',
     version: 'v1.4.0',
-    sizeText: '327 MB',
+    sizeText: '328 MB',
     summary:
       '압축을 풀 필요 없이 실행해 바로 설치·플레이할 수 있는 Windows x64 공식 설치파일입니다. 바탕화면 바로가기 자동 생성 및 기존 세이브 자동 유지.',
     image: './media/shot_battle_clash.jpg',
@@ -230,7 +230,7 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     badge: 'MACOS UNIVERSAL',
     title: 'macOS 설치용 패키지 (.dmg)',
     version: 'v1.4.0',
-    sizeText: '356 MB',
+    sizeText: '321 MB',
     summary:
       'Unity 6 기반 단독 실행 앱번들(ONE PIECE GRAND VOYAGE.app)과 응용 프로그램 링크가 담긴 macOS용 디스크 이미지입니다.',
     image: './media/shot_port_plaza.jpg',
@@ -264,9 +264,9 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
 export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
   {
     id: 'battle-clash',
-    title: '25장 대칭 정통 덱사 · 순수 7카드 1인칭 배틀',
+    title: '25장 대칭 정통 덱사 · 마린포드 정상결전 배틀',
     caption:
-      '약·강·특·광역·방어 5기본 카드 + 고기·술 서포트 2종으로 25장 덱을 짜고, 1턴 무료 첫 패 셔플과 미사용 패 유지·리필로 아군·적군 대칭 덱사 심리전을 펼칩니다.',
+      '약·강·특·광역·방어 5기본 카드 + 고기·술 서포트 2종으로 25장 덱을 짜고, 아카이누·센고쿠·가프 등 해군 최강 전력과 1턴 무료 첫 패 셔플·대칭 덱사 심리전을 펼칩니다.',
     image: './media/shot_battle_clash.jpg',
   },
   {
@@ -285,9 +285,9 @@ export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
   },
   {
     id: 'port-plaza',
-    title: '항구 광장 & 7개 시설 한눈에 탐색',
+    title: '항구 광장 & 7개 시설 — 마리타임 UI 전면 리디자인',
     caption:
-      '시장·보급·선원·조선소·선술집·의뢰·섬 탐색·영구지침을 직관적인 항구 전경 위에서 곧바로 드나듭니다.',
+      '브라스·네이비 9-슬라이스 프레임과 컴팩트 푯말·붉은 밀랍 인장 알림으로 픽셀 항구 전경 위에서 시장·보급·선술집·의뢰·조선소를 한눈에 드나듭니다.',
     image: './media/shot_port_plaza.jpg',
   },
   {
@@ -333,7 +333,7 @@ export const PORTAL_RELEASES: PortalRelease[] = [
     date: '2026. 12. 02.',
     isLatest: true,
     platform: '웹(WebGL) · Windows .exe · macOS .dmg · Android .apk',
-    sizeText: 'EXE 327 MB / DMG 356 MB / APK 325 MB',
+    sizeText: 'EXE 328 MB / DMG 321 MB / APK 325 MB',
     downloads: [
       {
         label: 'Windows EXE',
@@ -356,6 +356,7 @@ export const PORTAL_RELEASES: PortalRelease[] = [
       '삼국지 무장제 스타일 [전 캐릭터 147명 자유 선택] 도입: 밀짚모자 일당 · 해군(가프/센고쿠/3대장) · 칠무해 · 사황 · 초신성 · 각 해역 조연 및 재야 무장까지 147명 전원 출항 가능 (세력 7탭 · 역할 필터 · 정렬 · 실시간 검색 · 랜덤 선택)',
       '전 15개 세력 개방 & 간부/선원 신분 출항 지원: 세력 동료 합류 요청 · 선술집 거병·독립 선언 · 전 캐릭터 25장 전용/아키타입 덱 & 569종 필살기 콤보 완비',
       '메인 스토리 Wave 5 [정상결전 사가 · 제1부 완결] 10아크 추가: 아마존 릴리(2) → 임펠 다운(3) → 마린포드 정상결전(4) → 루스카이나 3D2Y 제1부 에필로그(1)',
+      '항구 UI 마리타임 전면 리디자인: 19종 커스텀 9-슬라이스 브라스·네이비 프레임, 통합 자원 리본, 컴팩트 항구 광장 푯말, 붉은 밀랍 인장 알림 및 7개 시설 내부 일관 테마 적용',
       '원작 디지털 컬러 만화 기반 Wave 5 스토리 CG 24종(총 101종) 및 신규 무장 초상화 23종(총 307종, 전 147명 100% 탑재)',
       '세이브 슬롯 주인공 초상화·이름·소속 표시 및 v1.3.1 기존 세이브 완벽 호환 (Windows / macOS / Android / WebGL)',
     ],
