@@ -260,8 +260,8 @@ function mount(): void {
         <section id="systems" class="page-section">
           <div class="section-header">
             <div>
-              <h2 class="section-title">핵심 시스템 · v1.6.1 주요 특징</h2>
-              <p class="section-desc">나미의 양피지 고지도와 95개 손그림 수채화 섬, 전 캐릭터 147명 자유 출항과 Wave 5 정상결전 제1부 완결, 순수 7카드 25장 대칭 덱사, 실시간 항해·거점 강습까지 최신 빌드의 핵심 특징입니다.</p>
+              <h2 class="section-title">핵심 시스템 · v1.6.2 주요 특징</h2>
+              <p class="section-desc">전 캐릭터 147명 직선 레드 라인·WASD 연안 조타·본거지 입항 개선, 나미의 양피지 고지도와 95개 손그림 수채화 섬, Wave 5 정상결전 제1부 완결, 순수 7카드 25장 대칭 덱사까지 최신 빌드의 핵심 특징입니다.</p>
             </div>
             <a class="btn-chip" href="#downloads">
               <span>${PORTAL_META.latestVersion} 패치 내역</span>${ICONS.arrowRight(13)}
