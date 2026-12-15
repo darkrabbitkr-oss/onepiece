@@ -7,6 +7,9 @@ const RELEASE_DIR =
   '/Users/taeseoneo/Library/CloudStorage/Dropbox-개인용/게임/OnePieceSLG-Transfer-xl2jeayu/release';
 
 const ALLOWED_FILES = new Set<string>([
+  'ONE-PIECE-GRAND-VOYAGE-v1.5.0-macOS.dmg',
+  'ONE-PIECE-GRAND-VOYAGE-v1.5.0-Setup.exe',
+  'ONE-PIECE-GRAND-VOYAGE-v1.5.0-Android.apk',
   'ONE-PIECE-GRAND-VOYAGE-v1.4.0-macOS.dmg',
   'ONE-PIECE-GRAND-VOYAGE-v1.4.0-Setup.exe',
   'ONE-PIECE-GRAND-VOYAGE-v1.4.0-Android.apk',

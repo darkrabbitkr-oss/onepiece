@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>원피스 : 위대한 항해 v1.4.0 — 웹 바로 플레이</title>
+    <title>원피스 : 위대한 항해 v1.5.0 — 웹 바로 플레이</title>
     <link rel="icon" type="image/png" href="../media/icon.png" />
     <style>
       :root {
@@ -291,7 +291,7 @@
         <div class="bar-left">
           <a class="bar-link bar-link-hub" href="https://darkrabbitkr-oss.github.io/" title="Darkrabbit 메인 허브로 이동">⌂ <span class="bar-label-extra">메인 </span>허브</a>
           <a class="bar-link" href="../" title="원피스 소개 페이지로 돌아가기">← <span class="bar-label-extra">원피스 </span>소개<span class="bar-label-extra"> 페이지</span></a>
-          <span class="bar-title">원피스 : 위대한 항해 v1.4.0 (Web Play)</span>
+          <span class="bar-title">원피스 : 위대한 항해 v1.5.0 (Web Play)</span>
         </div>
         <div class="bar-right">
           <span class="save-pill" id="save-pill">★ 브라우저 세이브 0/4</span>
@@ -307,10 +307,10 @@
         <div class="splash" id="splash">
           <div class="splash-card">
             <img class="splash-logo" src="../media/logo_onepiece_gv.png" alt="ONE PIECE : GRAND VOYAGE" />
-            <div class="splash-sub">원피스 : 위대한 항해 v1.4.0 · 전 캐릭터 147명 & Wave 5 정상결전</div>
+            <div class="splash-sub">원피스 : 위대한 항해 v1.5.0 · 전면 안정화 · 밸런스 개편 · 마리타임 UI 통일</div>
             <p class="splash-desc">
               별도 설치 없이 브라우저에서 바로 플레이합니다.<br />
-              첫 실행 시 게임 데이터(약 222 MB)를 불러오며, 이후 브라우저에 자동 캐시되어 빠르게 실행됩니다.
+              첫 실행 시 게임 데이터(약 238 MB)를 불러오며, 이후 브라우저에 자동 캐시되어 빠르게 실행됩니다.
             </p>
             <button class="start-btn" id="btn-start-play" type="button">▶ 지금 바로 항해 시작 (웹 플레이)</button>
 
@@ -346,7 +346,7 @@
 
     <script>
       (function () {
-        const GAME_VERSION = '1.4.0';
+        const GAME_VERSION = '1.5.0';
         const TELEMETRY_URL = 'https://script.google.com/macros/s/AKfycbziyN7YxZ6kXw0agxBthZmgL2B3jNIw3G7t-53g3BN75_zsDv1lasvPKf90OJ-13h7N_g/exec';
         const OWNER_FLAG_KEY = 'dr-owner-stats';
         const ANON_UID_KEY = 'opgv_anon_uid_v1';
@@ -401,9 +401,24 @@
         };
 
         async function hydrateSavesBeforeBoot() {
-          // 1) Read localStorage first
+          function recordTs(r) {
+            const n = Number(r && r.ts);
+            return Number.isFinite(n) && n > 0 ? n : 0;
+          }
+          function pickNewer(a, b) {
+            return !a || (b && recordTs(b) >= recordTs(a)) ? b : a;
+          }
+          // 1) Read localStorage first (v2 atomic record + v1 legacy fallback)
           for (let s = 1; s <= 4; s++) {
             try {
+              const rawV2 = window.localStorage.getItem('opgv_save_v2_' + s);
+              if (rawV2) {
+                const parsed = JSON.parse(rawV2);
+                if (parsed && (parsed.json || parsed.deleted)) {
+                  window.__opgvSaveCache[s] = parsed;
+                  continue;
+                }
+              }
               const json = window.localStorage.getItem('opgv_save_v1_json_' + s);
               if (json && json.length > 2) {
                 window.__opgvSaveCache[s] = {
@@ -414,7 +429,7 @@
               }
             } catch {}
           }
-          // 2) Reconcile with IndexedDB (handles large saves & browser persistence)
+          // 2) Reconcile with IndexedDB (handles large saves, tombstones & browser persistence)
           const db = await openSaveDb();
           if (db) {
             await new Promise((resolve) => {
@@ -426,20 +441,19 @@
                   const req = store.get('slot_' + s);
                   req.onsuccess = () => {
                     const rec = req.result;
-                    if (rec && rec.json && rec.json.length > 2) {
+                    if (rec && ((rec.json && rec.json.length > 2) || rec.deleted)) {
                       const cur = window.__opgvSaveCache[s];
-                      const recTs = Number(rec.ts || 0);
-                      const curTs = cur ? Number(cur.ts || 0) : -1;
-                      if (!cur || recTs >= curTs) {
-                        window.__opgvSaveCache[s] = {
-                          json: rec.json,
-                          meta: rec.meta || '',
-                          ts: String(rec.ts || Date.now()),
-                        };
+                      const chosen = pickNewer(cur, rec);
+                      if (chosen === rec) {
+                        window.__opgvSaveCache[s] = rec.deleted
+                          ? { deleted: true, ts: String(rec.ts || Date.now()) }
+                          : {
+                              json: rec.json,
+                              meta: rec.meta || '',
+                              ts: String(rec.ts || Date.now()),
+                            };
                         try {
-                          window.localStorage.setItem('opgv_save_v1_json_' + s, rec.json);
-                          window.localStorage.setItem('opgv_save_v1_meta_' + s, rec.meta || '');
-                          window.localStorage.setItem('opgv_save_v1_ts_' + s, String(rec.ts || Date.now()));
+                          window.localStorage.setItem('opgv_save_v2_' + s, JSON.stringify(window.__opgvSaveCache[s]));
                         } catch {}
                       }
                     }
@@ -459,7 +473,7 @@
           let n = 0;
           for (let s = 1; s <= 4; s++) {
             const c = window.__opgvSaveCache[s];
-            if (c && c.json && c.json.length > 2) n++;
+            if (c && !c.deleted && c.json && c.json.length > 2) n++;
           }
           return n;
         }
@@ -478,7 +492,7 @@
           let bestTs = -1;
           for (let s = 1; s <= 4; s++) {
             const c = window.__opgvSaveCache[s];
-            if (c && c.json && c.json.length > 2) {
+            if (c && !c.deleted && c.json && c.json.length > 2) {
               const t = Number(c.ts || 0);
               if (t >= bestTs) { bestTs = t; bestSlot = s; }
             }
@@ -511,18 +525,41 @@
               try {
                 const raw = String(reader.result || '');
                 const parsed = JSON.parse(raw);
-                if (!parsed || typeof parsed !== 'object' || !parsed.scenarioId) {
+                const chart = parsed && parsed.voyage && parsed.voyage.chart;
+                const validSave =
+                  parsed &&
+                  typeof parsed === 'object' &&
+                  typeof parsed.scenarioId === 'string' &&
+                  parsed.scenarioId.length > 0 &&
+                  parsed.characters &&
+                  typeof parsed.characters === 'object' &&
+                  Object.keys(parsed.characters).length > 0 &&
+                  parsed.factions &&
+                  typeof parsed.factions === 'object' &&
+                  Object.keys(parsed.factions).length > 0 &&
+                  typeof parsed.playerFactionId === 'string' &&
+                  parsed.playerFactionId.length > 0 &&
+                  parsed.voyage &&
+                  Number(parsed.voyage.day) >= 1 &&
+                  chart &&
+                  Number(chart.width) > 0 &&
+                  Number(chart.height) > 0 &&
+                  Number(chart.cellSize) > 0 &&
+                  Array.isArray(chart.rows) &&
+                  chart.rows.length === Number(chart.height) &&
+                  Array.isArray(chart.seaRows) &&
+                  chart.seaRows.length === Number(chart.height);
+                if (!validSave) {
                   showToast('올바른 원피스 : 위대한 항해 세이브(.json) 파일이 아닙니다.');
                   return;
                 }
                 const targetSlot = 1;
                 const ts = String(Date.now());
                 const meta = `복원된 항해 기록 (.json)\n${new Date().toLocaleString('ko-KR')}`;
-                window.__opgvSaveCache[targetSlot] = { json: raw, meta, ts };
+                const rec = { json: raw, meta, ts };
+                window.__opgvSaveCache[targetSlot] = rec;
                 try {
-                  window.localStorage.setItem('opgv_save_v1_json_' + targetSlot, raw);
-                  window.localStorage.setItem('opgv_save_v1_meta_' + targetSlot, meta);
-                  window.localStorage.setItem('opgv_save_v1_ts_' + targetSlot, ts);
+                  window.localStorage.setItem('opgv_save_v2_' + targetSlot, JSON.stringify(rec));
                 } catch {}
                 window.__opgvIdbPut(targetSlot, raw, meta, ts);
                 updateSavePill();
@@ -651,7 +688,7 @@
                 headers: {
                   'Content-Type': 'application/octet-stream',
                   'Content-Length': String(total),
-                  'ETag': manifest.etag || '"v140"',
+                  'ETag': manifest.etag || '"v150"',
                 },
               });
             })();
