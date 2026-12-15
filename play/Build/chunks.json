@@ -1,10 +1,10 @@
 {
-  "version": "1.6.0",
-  "buildTag": "1.6.0-e12bfac89680",
-  "etag": "\"v160-e12bfac89680\"",
-  "totalBytes": 282533080,
+  "version": "1.6.1",
+  "buildTag": "1.6.1-99de008eb934",
+  "etag": "\"v161-99de008eb934\"",
+  "totalBytes": 287921646,
   "chunkSize": 41943040,
-  "sha256": "e12bfac89680b189cc6766a810910afab51c6869fa5fc85434b33d986e2ba03a",
+  "sha256": "99de008eb934f43ad43002009051d7789acaf2aae5825cfb80bea9cfdb19213c",
   "parts": [
     "webgl.data.part00",
     "webgl.data.part01",
