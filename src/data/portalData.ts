@@ -79,17 +79,17 @@ export const PORTAL_META = {
   heroHeadline: '위대한 항로를 가르는 7카드의 일격.',
   heroDescription:
     '전 캐릭터 147명 자유 항해(밀짚모자 일당·해군·칠무해·사황·초신성·무소속 실력자 포함), 대항해시대풍 95개 항구 실시간 항해·교역, 순수 7카드 25장 대칭 정통 덱사(Deck-Out) 배틀과 569종 콤보 특수효과, 그리고 이스트 블루부터 마린포드 정상결전·3D2Y(Wave 5)까지 원피스 제1부 전 46아크와 100% 원작 컬러 만화 초상화·CG를 한 편에 담았습니다.',
-  latestVersion: 'v1.5.0',
+  latestVersion: 'v1.6.0',
   webPlayUrl: './play/',
   dmgDirectUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.5.0/ONE-PIECE-GRAND-VOYAGE-v1.5.0-macOS.dmg',
-  dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.5.0-macOS.dmg',
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-macOS.dmg',
+  dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-macOS.dmg',
   winExeUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.5.0/ONE-PIECE-GRAND-VOYAGE-v1.5.0-Setup.exe',
-  winExeFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.5.0-Setup.exe',
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-Setup.exe',
+  winExeFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-Setup.exe',
   androidApkUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.5.0/ONE-PIECE-GRAND-VOYAGE-v1.5.0-Android.apk',
-  androidApkFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.5.0-Android.apk',
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-Android.apk',
+  androidApkFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-Android.apk',
   gatekeeperCmd: 'xattr -cr "/Applications/ONE PIECE GRAND VOYAGE.app"',
   legalNotice:
     '© Eiichiro Oda / SHUEISHA, Fuji TV, Toei Animation',
@@ -130,11 +130,11 @@ export const PORTAL_SYSTEMS: PortalSystemCard[] = [
   },
   {
     id: 'great-voyage-world',
-    pillLabel: '대항해시대풍 · 95개 섬',
-    pillTone: 'default',
-    title: '실시간 항해·교역 · 7일 한정 상점 & 요새 강습',
+    pillLabel: 'v1.6.0 · HD 지도·함선 22종',
+    pillTone: 'gold',
+    title: '리뉴얼 세계 지도·해도 · 22종 함선 HD & 전 147명 자유 항해',
     description:
-      '95개 항구와 캄 벨트를 항해하며 특산품 교역과 7일 주기 랜덤 한정 상점(고기·술·해루석 그물탄)을 이용합니다. 해적은 해군 지부(현상금·EXP), 해군·헌터는 해적 요새(명성·계급)를 강습해 세력을 키웁니다.',
+      '다층 수심·레드 라인·캄 벨트·황동 나침반·항적 물거품으로 리뉴얼된 95개 섬 해도 위에서 모비 딕·고잉 메리호 등 22종 전용 선박으로 출항합니다. 마르코를 포함한 전 147명 자유 항해, WASD/우클릭 즉시 출항, 원작 대원씨아이 정발 기준 한글 고증 전면 교정이 적용되었습니다.',
   },
   {
     id: 'endgame-crossplay',
@@ -195,10 +195,10 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'Web Play',
     badge: 'INSTANT BROWSER',
     title: '웹에서 바로 플레이 (설치 불필요)',
-    version: 'v1.5.0',
+    version: 'v1.6.0',
     sizeText: '브라우저 즉시 실행',
     summary:
-      '별도 설치 없이 브라우저에서 즉시 플레이하는 WebGL 버전입니다. v1.5.0 경량 세이브(~200 KB/슬롯) + LocalStorage/IndexedDB 3중 영구 보호 및 .json 백업/복원을 지원합니다.',
+      '별도 설치 없이 브라우저에서 즉시 플레이하는 WebGL 버전입니다. 경량 세이브(~200 KB/슬롯) + LocalStorage/IndexedDB 3중 영구 보호 및 .json 백업/복원을 지원합니다.',
     image: './media/shot_title.jpg',
     actionLabel: '▶ 웹에서 바로 플레이',
     actionHref: './play/',
@@ -211,15 +211,15 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'Windows EXE',
     badge: 'WINDOWS 64-BIT',
     title: 'Windows 원클릭 설치파일 (.exe)',
-    version: 'v1.5.0',
-    sizeText: '328 MB',
+    version: 'v1.6.0',
+    sizeText: '359 MB',
     summary:
       '압축을 풀 필요 없이 실행해 바로 설치·플레이할 수 있는 Windows x64 공식 설치파일입니다. 바탕화면 바로가기 자동 생성 및 기존 세이브 자동 유지.',
     image: './media/shot_battle_clash.jpg',
     actionLabel: '설치파일 (.exe) 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.5.0/ONE-PIECE-GRAND-VOYAGE-v1.5.0-Setup.exe',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.5.0-Setup.exe',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-Setup.exe',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-Setup.exe',
     external: false,
     requirement: 'Windows 10 / 11 (x64)',
   },
@@ -229,15 +229,15 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'macOS DMG',
     badge: 'MACOS UNIVERSAL',
     title: 'macOS 설치용 패키지 (.dmg)',
-    version: 'v1.5.0',
-    sizeText: '359 MB',
+    version: 'v1.6.0',
+    sizeText: '387 MB',
     summary:
       'Unity 6 기반 단독 실행 앱번들(ONE PIECE GRAND VOYAGE.app)과 응용 프로그램 링크가 담긴 macOS용 디스크 이미지입니다.',
     image: './media/shot_port_plaza.jpg',
     actionLabel: 'DMG 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.5.0/ONE-PIECE-GRAND-VOYAGE-v1.5.0-macOS.dmg',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.5.0-macOS.dmg',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-macOS.dmg',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-macOS.dmg',
     external: false,
     requirement: 'macOS 12+ (Apple Silicon / Intel)',
   },
@@ -247,15 +247,15 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'Android APK',
     badge: 'ANDROID ARM64',
     title: 'Android 설치파일 (.apk)',
-    version: 'v1.5.0',
-    sizeText: '325 MB',
+    version: 'v1.6.0',
+    sizeText: '356 MB',
     summary:
       '스마트폰·태블릿용 64비트 ARM64 IL2CPP 네이티브 빌드입니다. 가로 화면 고정, 노치 SafeArea, 해도 2손가락 핀치 줌, 강화된 터치 버튼 및 뒤로가기 보호를 지원합니다.',
     image: './media/shot_sea_voyage.jpg',
     actionLabel: 'Android APK 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.5.0/ONE-PIECE-GRAND-VOYAGE-v1.5.0-Android.apk',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.5.0-Android.apk',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-Android.apk',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-Android.apk',
     external: false,
     requirement: 'Android 8.0+ (ARM64)',
   },
@@ -313,9 +313,9 @@ export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
   },
   {
     id: 'sea-voyage',
-    title: '대항해시대풍 위대한 항로 실시간 항해',
+    title: 'v1.6.0 위대한 항로 신규 해도 & 22종 전용 선박 항해',
     caption:
-      '바람과 캄 벨트, 95개 섬의 교역 차익과 진영별 적대 거점(해군 지부 / 사황 해적 요새) 강습을 오가며 세력을 키웁니다.',
+      '다층 수심·산호초·레드 라인·캄 벨트·황동 나침반과 고잉 메리호·모비 딕 등 22종 투명 선박 스프라이트, 물거품 항적, 전 147명 자유 출항이 적용된 리뉴얼 실시간 항해 화면입니다.',
     image: './media/shot_sea_voyage.jpg',
   },
   {
@@ -336,9 +336,40 @@ export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
 
 export const PORTAL_RELEASES: PortalRelease[] = [
   {
+    version: 'v1.6.0',
+    date: '2026. 12. 15.',
+    isLatest: true,
+    platform: '웹(WebGL) · Windows .exe · macOS .dmg · Android .apk',
+    sizeText: 'EXE 359 MB / DMG 387 MB / APK 356 MB',
+    downloads: [
+      {
+        label: 'Windows EXE',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-Setup.exe',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-Setup.exe',
+        primary: true,
+      },
+      {
+        label: 'macOS DMG',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-macOS.dmg',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-macOS.dmg',
+      },
+      {
+        label: 'Android APK',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.0/ONE-PIECE-GRAND-VOYAGE-v1.6.0-Android.apk',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.0-Android.apk',
+      },
+    ],
+    highlights: [
+      '원작 한글 고증 전면 교정: 원피스 위키 & 대원씨아이 정발 기준으로 전 14개 런타임 JSON(13,128개 텍스트) 일괄 교정 — 센고쿠 「부처님」/「해군 원수」 분리, 누출 태그 1,220건 제거, 마르코 기술명·악마의 열매·6개 해역명·46아크 스토리·924건 소문·1,633건 선원 대사를 자연스러운 원작 문체로 개편',
+      '마르코 및 전 147명 항해 이동 버그 완전 수정: 위대한 항로/신세계 지침 미보유 강제 출항 차단을 표류 경고로 전환하고 대각선 해안선 끼임·폭풍 항로 소실·해전 후 좌표 항로 증발 버그 제거 (전 147명×2개 시나리오 294개 시작점 & 95개 섬 17,860개 항로 쌍 자동 검증 100% 통과)',
+      '세계 지도·해도·함선 22종 HD 리뉴얼: 22종 함선 HD 조선소 일러스트(1280×720) & 해상 전용 22종 투명 선박 스프라이트(모비 딕·고잉 메리호·사우전드 써니호·레드 포스·폴라 탱·해군 군함 등) 신설, 다층 수심·산호초·입체 레드 라인·캄 벨트·황동 나침반·물거품 항적·반투명 폭풍우 적용',
+      '항해 조작성 강화: WASD/화살표 직접 조타, 섬 우클릭/더블클릭 즉시 출항, Frame-1 선박 중앙 스냅 및 세션 전환 말풍선 초기화 적용 · 기존 v1.5.0 / v1.4.0 / v1.3.1 세이브 완벽 호환',
+    ],
+  },
+  {
     version: 'v1.5.0',
     date: '2026. 12. 14.',
-    isLatest: true,
+    isLatest: false,
     platform: '웹(WebGL) · Windows .exe · macOS .dmg · Android .apk',
     sizeText: 'EXE 328 MB / DMG 359 MB / APK 325 MB',
     downloads: [
@@ -467,7 +498,7 @@ export const PORTAL_FAQS: PortalFaq[] = [
   {
     question: 'Android에서 .apk 설치는 어떻게 하나요? 세이브 파일도 유지되나요?',
     answer:
-      '다운로드한 <code>ONE-PIECE-GRAND-VOYAGE-v1.5.0-Android.apk</code>를 누른 뒤, 브라우저의 <strong>출처를 알 수 없는 앱 설치 허용</strong>을 켜고 설치하면 됩니다. 가로 화면·노치 SafeArea·2손가락 핀치 줌·터치 조작을 지원하며, 향후 새 버전 <code>.apk</code>를 덮어 설치해도 기존 세이브 파일이 그대로 유지됩니다.',
+      '다운로드한 <code>ONE-PIECE-GRAND-VOYAGE-v1.6.0-Android.apk</code>를 누른 뒤, 브라우저의 <strong>출처를 알 수 없는 앱 설치 허용</strong>을 켜고 설치하면 됩니다. 가로 화면·노치 SafeArea·2손가락 핀치 줌·터치 조작을 지원하며, 향후 새 버전 <code>.apk</code>를 덮어 설치해도 기존 세이브 파일이 그대로 유지됩니다.',
   },
   {
     question: '덱은 어떻게 짜고, 25장 덱사와 필살기는 어떻게 작동하나요?',
