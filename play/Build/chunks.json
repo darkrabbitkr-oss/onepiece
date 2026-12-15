@@ -1,10 +1,10 @@
 {
-  "version": "1.5.0",
-  "buildTag": "1.5.0-cf84dc3c8136",
-  "etag": "\"v150-cf84dc3c8136\"",
-  "totalBytes": 249547936,
-  "chunkSize": 39845888,
-  "sha256": "cf84dc3c8136b3d0703d2b88224b572f77624f4de8be49bcf7e5fd3c37affa2d",
+  "version": "1.6.0",
+  "buildTag": "1.6.0-e12bfac89680",
+  "etag": "\"v160-e12bfac89680\"",
+  "totalBytes": 282533080,
+  "chunkSize": 41943040,
+  "sha256": "e12bfac89680b189cc6766a810910afab51c6869fa5fc85434b33d986e2ba03a",
   "parts": [
     "webgl.data.part00",
     "webgl.data.part01",
