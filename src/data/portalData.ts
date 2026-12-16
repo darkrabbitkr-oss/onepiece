@@ -78,18 +78,18 @@ export const PORTAL_META = {
   shortTitle: '원피스 : 위대한 항해',
   heroHeadline: '위대한 항로를 가르는 7카드의 일격.',
   heroDescription:
-    '전 캐릭터 147명 자유 항해(밀짚모자 일당·해군·칠무해·사황·초신성·무소속 실력자 포함), 대항해시대풍 95개 항구 실시간 항해·교역, 순수 7카드 25장 대칭 정통 덱사(Deck-Out) 배틀과 569종 콤보 특수효과, 그리고 이스트 블루부터 마린포드 정상결전·3D2Y(Wave 5)까지 원피스 제1부 전 46아크와 100% 원작 컬러 만화 초상화·CG를 한 편에 담았습니다.',
-  latestVersion: 'v1.6.2',
+    '80%+ 와이드스크린 애니풍 살아 숨 쉬는 바다(THE LIVING SEA)와 [V] 나미 양피지 전략 월드 아틀라스 4모드, 전 캐릭터 147명 자유 항해(밀짚모자 일당·해군·칠무해·사황·초신성·무소속 실력자 포함), 실시간 해상 엔티티·3선택 보물 드래프트·세력 전쟁 원정·악마의 열매 동료 선택창, 순수 7카드 25장 대칭 정통 덱사(Deck-Out) & 패기 충돌 배틀, 그리고 마린포드 정상결전·3D2Y(Wave 5)까지 원피스 제1부 전 46아크를 한 편에 담았습니다.',
+  latestVersion: 'v2.0.0',
   webPlayUrl: './play/',
   dmgDirectUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.2/ONE-PIECE-GRAND-VOYAGE-v1.6.2-macOS.dmg',
-  dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.2-macOS.dmg',
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-macOS.dmg',
+  dmgFilename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-macOS.dmg',
   winExeUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.2/ONE-PIECE-GRAND-VOYAGE-v1.6.2-Setup.exe',
-  winExeFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.2-Setup.exe',
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-Setup.exe',
+  winExeFilename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-Setup.exe',
   androidApkUrl:
-    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.2/ONE-PIECE-GRAND-VOYAGE-v1.6.2-Android.apk',
-  androidApkFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.2-Android.apk',
+    'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-Android.apk',
+  androidApkFilename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-Android.apk',
   gatekeeperCmd: 'xattr -cr "/Applications/ONE PIECE GRAND VOYAGE.app"',
   legalNotice:
     '© Eiichiro Oda / SHUEISHA, Fuji TV, Toei Animation',
@@ -130,11 +130,11 @@ export const PORTAL_SYSTEMS: PortalSystemCard[] = [
   },
   {
     id: 'great-voyage-world',
-    pillLabel: 'v1.6.2 · 전 147명 자유 항해 & 양피지 고지도',
+    pillLabel: 'v2.0.0 · THE LIVING SEA 하이브리드 해도',
     pillTone: 'gold',
-    title: '나미의 양피지 고지도 · 직선 레드 라인 & 전 147명 WASD 조타',
+    title: '80%+ 살아 숨 쉬는 바다 · [V] 전략 아틀라스 4모드 & 액티브 스킬',
     description:
-      '나미의 2048×2048 양피지 고지도와 95개 손그림 수채화 섬, 22종 전용 선박 위에서 전 147명 모두가 4방향 WASD 연안 슬라이드 조타와 섬 재클릭 즉시 출항으로 자유롭게 항해합니다. 지도와 일치하는 직선 레드 라인 판정과 우호 본거지 입항 개선도 적용되었습니다.',
+      '화면의 86%를 채우는 애니풍 살아 숨 쉬는 바다 위에서 물결 카우스틱·구름 그림자·실시간 난파선/소용돌이/보급 통·3선택 보물 드래프트·[Q][E][R] 액티브 스킬·보아 행콕 유다 호를 즐기고, [V] 키로 나미 양피지 전략 아틀라스(항해도·세력도·교역도·탐험도)와 16개 세력 원정대를 한눈에 지휘합니다.',
   },
   {
     id: 'endgame-crossplay',
@@ -195,7 +195,7 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'Web Play',
     badge: 'INSTANT BROWSER',
     title: '웹에서 바로 플레이 (설치 불필요)',
-    version: 'v1.6.2',
+    version: 'v2.0.0',
     sizeText: '브라우저 즉시 실행',
     summary:
       '별도 설치 없이 브라우저에서 즉시 플레이하는 WebGL 버전입니다. 경량 세이브(~200 KB/슬롯) + LocalStorage/IndexedDB 3중 영구 보호 및 .json 백업/복원을 지원합니다.',
@@ -211,15 +211,15 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'Windows EXE',
     badge: 'WINDOWS 64-BIT',
     title: 'Windows 원클릭 설치파일 (.exe)',
-    version: 'v1.6.2',
-    sizeText: '363 MB',
+    version: 'v2.0.0',
+    sizeText: '374 MB',
     summary:
       '압축을 풀 필요 없이 실행해 바로 설치·플레이할 수 있는 Windows x64 공식 설치파일입니다. 바탕화면 바로가기 자동 생성 및 기존 세이브 자동 유지.',
     image: './media/shot_battle_clash.jpg',
     actionLabel: '설치파일 (.exe) 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.2/ONE-PIECE-GRAND-VOYAGE-v1.6.2-Setup.exe',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.2-Setup.exe',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-Setup.exe',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-Setup.exe',
     external: false,
     requirement: 'Windows 10 / 11 (x64)',
   },
@@ -229,15 +229,15 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'macOS DMG',
     badge: 'MACOS UNIVERSAL',
     title: 'macOS 설치용 패키지 (.dmg)',
-    version: 'v1.6.2',
-    sizeText: '392 MB',
+    version: 'v2.0.0',
+    sizeText: '403 MB',
     summary:
       'Unity 6 기반 단독 실행 앱번들(ONE PIECE GRAND VOYAGE.app)과 응용 프로그램 링크가 담긴 macOS용 디스크 이미지입니다.',
     image: './media/shot_port_plaza.jpg',
     actionLabel: 'DMG 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.2/ONE-PIECE-GRAND-VOYAGE-v1.6.2-macOS.dmg',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.2-macOS.dmg',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-macOS.dmg',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-macOS.dmg',
     external: false,
     requirement: 'macOS 12+ (Apple Silicon / Intel)',
   },
@@ -247,15 +247,15 @@ export const PORTAL_EDITIONS: PortalEdition[] = [
     platformLabel: 'Android APK',
     badge: 'ANDROID ARM64',
     title: 'Android 설치파일 (.apk)',
-    version: 'v1.6.2',
-    sizeText: '361 MB',
+    version: 'v2.0.0',
+    sizeText: '372 MB',
     summary:
       '스마트폰·태블릿용 64비트 ARM64 IL2CPP 네이티브 빌드입니다. 가로 화면 고정, 노치 SafeArea, 해도 2손가락 핀치 줌, 강화된 터치 버튼 및 뒤로가기 보호를 지원합니다.',
     image: './media/shot_sea_voyage.jpg',
     actionLabel: 'Android APK 받기',
     actionHref:
-      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v1.6.2/ONE-PIECE-GRAND-VOYAGE-v1.6.2-Android.apk',
-    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v1.6.2-Android.apk',
+      'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-Android.apk',
+    downloadFilename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-Android.apk',
     external: false,
     requirement: 'Android 8.0+ (ARM64)',
   },
@@ -313,9 +313,9 @@ export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
   },
   {
     id: 'sea-voyage',
-    title: 'v1.6.1 나미의 양피지 고지도 & 95개 손그림 섬 항해',
+    title: 'v2.0.0 THE LIVING SEA — 80%+ 와이드스크린 살아 숨 쉬는 바다',
     caption:
-      '원작 나미의 항해사 양피지 고지도 화풍과 95개 손그림 수채화 섬, 미개척 섬 ???·? 가림 없는 깔끔한 탐험 UI, 진홍-세피아 잉크 항로와 고잉 메리호·모비 딕 등 22종 선박이 어우러진 최신 실시간 항해 화면입니다.',
+      '화면의 86%를 채우는 애니풍 살아 숨 쉬는 바다 위에서 흐르는 물결 카우스틱·난파선·소용돌이·녹 업 스트림·이동 함대·[Q][E][R] 액티브 스킬 독을 지휘하고, [V] 키로 나미 양피지 전략 월드 아틀라스 4모드로 즉시 전환합니다.',
     image: './media/shot_sea_voyage.jpg',
   },
   {
@@ -336,9 +336,40 @@ export const PORTAL_PREVIEWS: PortalPreviewShot[] = [
 
 export const PORTAL_RELEASES: PortalRelease[] = [
   {
+    version: 'v2.0.0',
+    date: '2026. 12. 16.',
+    isLatest: true,
+    platform: '웹(WebGL) · Windows .exe · macOS .dmg · Android .apk',
+    sizeText: 'EXE 374 MB / DMG 403 MB / APK 372 MB',
+    downloads: [
+      {
+        label: 'Windows EXE',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-Setup.exe',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-Setup.exe',
+        primary: true,
+      },
+      {
+        label: 'macOS DMG',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-macOS.dmg',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-macOS.dmg',
+      },
+      {
+        label: 'Android APK',
+        href: 'https://github.com/darkrabbitkr-oss/onepiece/releases/download/v2.0.0/ONE-PIECE-GRAND-VOYAGE-v2.0.0-Android.apk',
+        filename: 'ONE-PIECE-GRAND-VOYAGE-v2.0.0-Android.apk',
+      },
+    ],
+    highlights: [
+      '80%+ 와이드스크린 애니풍 살아 숨 쉬는 바다 (Option A + C 하이브리드): 우측 고정 패널을 접이식 컨텍스트 드로어로 전환해 화면 86%를 개방하고, 2048×2048 애니풍 바다·물결 카우스틱·구름 그림자·해류 리본·보아 행콕 구사 해적단 유다 호(Perfume Yuda)를 추가했으며, [V] 키로 나미 양피지 전략 월드 아틀라스 4모드(항해도·세력도·교역도·탐험도) 전환 지원',
+      '실시간 해상 엔티티 & 3선택 보물 드래프트 + 액티브 항해 스킬: 난파선·악마의 열매 잔해·소용돌이·녹 업 스트림·보급 통·해왕류 둥지·유령선·암시장 밀수선·조난 뗏목이 전 해역에 생성되며, [1] 전술 카드 / [2] 보물·열매 / [3] 보물지도(110~180 해리) 3선택 드래프트와 하단 [Q] 정찰·[E] 급가속/꾸 드 버스트·[R] 전술 카드/웨더 템포/비상 배급 액티브 스킬 독 도입',
+      '가시적 현상금 추격전 · 동적 세력 전쟁 원정 · 외교 동맹 · 영토 경영: 해도에 직접 출현하는 추격 함대/네임드 라이벌 정찰·요격, 16개 세력 원정대 화살표, 항구 영토 수호/정복/해방·시장/조선소 투자·수비대/총독 임명 및 불가침·공동공격·입항허가 외교 동맹 신설',
+      '악마의 열매 고유성 & 동료 선택창 + 전투 패기 충돌: 세계 유일 악마의 열매 규칙 및 항구 인터랙티브 동료 선택창(고요고요·눈눈·늪늪·배리어배리어·쿵쿵·숲숲 열매 고유 연계기 완비), 전투 RPS 예측/실행 100% 일치·패기 충돌 3선택 결단·가드 브레이크 연출 추가 (기존 v1.6.x~v1.3.1 세이브 자동 마이그레이션 완벽 호환)',
+    ],
+  },
+  {
     version: 'v1.6.2',
     date: '2026. 12. 15.',
-    isLatest: true,
+    isLatest: false,
     platform: '웹(WebGL) · Windows .exe · macOS .dmg · Android .apk',
     sizeText: 'EXE 363 MB / DMG 392 MB / APK 361 MB',
     downloads: [
@@ -560,7 +591,7 @@ export const PORTAL_FAQS: PortalFaq[] = [
   {
     question: 'Android에서 .apk 설치는 어떻게 하나요? 세이브 파일도 유지되나요?',
     answer:
-      '다운로드한 <code>ONE-PIECE-GRAND-VOYAGE-v1.6.2-Android.apk</code>를 누른 뒤, 브라우저의 <strong>출처를 알 수 없는 앱 설치 허용</strong>을 켜고 설치하면 됩니다. 가로 화면·노치 SafeArea·2손가락 핀치 줌·터치 조작을 지원하며, 향후 새 버전 <code>.apk</code>를 덮어 설치해도 기존 세이브 파일이 그대로 유지됩니다.',
+      '다운로드한 <code>ONE-PIECE-GRAND-VOYAGE-v2.0.0-Android.apk</code>를 누른 뒤, 브라우저의 <strong>출처를 알 수 없는 앱 설치 허용</strong>을 켜고 설치하면 됩니다. 가로 화면·노치 SafeArea·2손가락 핀치 줌·터치 조작을 지원하며, 향후 새 버전 <code>.apk</code>를 덮어 설치해도 기존 세이브 파일이 그대로 유지됩니다.',
   },
   {
     question: '덱은 어떻게 짜고, 25장 덱사와 필살기는 어떻게 작동하나요?',
